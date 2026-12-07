@@ -130,6 +130,16 @@
     .hover-lift:hover {
       transform: translateY(-4px);
     }
+      /* Glassmorphism effect across all sections & cards */
+    section article,
+    section aside > div,
+    section .shadow-card,
+    section .shadow-elevated {
+      background-color: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
   </style>
   <noscript>
     <style>
@@ -137,7 +147,17 @@
         opacity: 1 !important;
         transform: none !important
       }
-    </style>
+        /* Glassmorphism effect across all sections & cards */
+    section article,
+    section aside > div,
+    section .shadow-card,
+    section .shadow-elevated {
+      background-color: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+  </style>
   </noscript>
 </head>
 
@@ -410,9 +430,32 @@
   <!-- 4. HERO SECTION -->
   <section id="home" class="relative bg-white">
     <div class="relative flex items-center overflow-hidden min-h-[460px] sm:min-h-[520px] lg:min-h-[560px]">
-      <img id="heroBannerPhoto" src="assets/img/campus/campus.jpg"
-        alt="Don Bosco English Medium School Campus" class="absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
+      <!-- Hero Carousel Slides -->
+      <div id="heroCarousel" class="absolute inset-0">
+        <img id="heroBannerPhoto" src="assets/img/campus/campus.jpg"
+          alt="Don Bosco English Medium School Campus" class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
+        <img src="assets/img/hero/img-0976.jpg"
+          alt="Don Bosco School Students" class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
+        <img src="assets/img/hero/img-1050.jpg"
+          alt="Don Bosco Classroom" class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
+        <img src="assets/img/hero/img-1114.jpg"
+          alt="Don Bosco Campus Life" class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
+      </div>
       <div class="hero-gradient absolute inset-0"></div>
+
+      <!-- Hero Carousel Controls -->
+      <button id="heroPrev" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-navy-900/60 hover:bg-navy-900 text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-chevron-left text-xs"></i>
+      </button>
+      <button id="heroNext" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-navy-900/60 hover:bg-navy-900 text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-chevron-right text-xs"></i>
+      </button>
+      <div id="heroDots" class="absolute bottom-16 right-6 z-20 flex items-center gap-2">
+        <button data-slide="0" class="w-2.5 h-2.5 rounded-full bg-gold-400 transition"></button>
+        <button data-slide="1" class="w-2.5 h-2.5 rounded-full bg-white/60 hover:bg-white transition"></button>
+        <button data-slide="2" class="w-2.5 h-2.5 rounded-full bg-white/60 hover:bg-white transition"></button>
+        <button data-slide="3" class="w-2.5 h-2.5 rounded-full bg-white/60 hover:bg-white transition"></button>
+      </div>
 
       <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 relative pb-24 pt-12 sm:pt-16 lg:pb-28">
         <div class="max-w-xl">
@@ -506,8 +549,7 @@
             <p class="text-[11px] font-bold tracking-[0.22em] text-slate-500 uppercase mb-2">
               MORE THAN A SCHOOL
             </p>
-            <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-navy-900 leading-tight mb-4">
-              Where Learning<br />Meets Life
+            <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-navy-900 leading-tight mb-4">`n              Where Learning<br />Meets Life
             </h2>
             <p class="text-sm text-slate-600 leading-relaxed mb-6">
               At Don Bosco English Medium School, Kuarmunda, we believe education goes beyond the classroom. We nurture
@@ -616,6 +658,92 @@
     </div>
   </section>
 
+  <!-- 4.55 VISION & MISSION SECTION -->
+  <section id="vision-mission" class="relative overflow-hidden bg-gradient-to-b from-white to-cream py-16 border-b border-slate-100">
+    <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+      <!-- Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase mb-2">
+          <span class="h-[1px] w-12 bg-gold-500"></span>
+          <span>OUR PURPOSE</span>
+          <span class="h-[1px] w-12 bg-gold-500"></span>
+        </div>
+        <h2 class="font-serif text-3xl font-extrabold text-navy-900 sm:text-5xl mb-2">
+          <i class="fa-solid fa-compass text-gold-500 mr-2"></i>Vision &amp; Mission
+        </h2>
+        <p class="font-serif italic text-slate-600 text-sm sm:text-base">
+          Guided by St. John Bosco's Preventive System of Reason, Religion, and Kindness.
+        </p>
+      </div>
+
+      <!-- Vision & Mission Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Vision Card -->
+        <article class="rounded-2xl p-7 sm:p-8 shadow-card hover-lift">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-gold-400 text-navy-900 flex items-center justify-center text-xl shadow-sm shrink-0">
+              <i class="fa-solid fa-eye"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-gold-600">Looking Ahead</span>
+              <h3 class="font-serif text-2xl font-bold text-navy-900">Our Vision</h3>
+            </div>
+          </div>
+          <p class="font-serif text-base sm:text-lg text-slate-700 leading-relaxed border-l-4 border-gold-400 pl-4">
+            To form young men and women of faith, scholarship, leadership, and service in the Catholic and Salesian tradition, fostering a culture of excellence and core values of respect, justice, and care for the whole person.
+          </p>
+        </article>
+
+        <!-- Mission Card -->
+        <article class="rounded-2xl p-7 sm:p-8 shadow-card hover-lift">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl shadow-sm shrink-0">
+              <i class="fa-solid fa-bullseye"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold uppercase tracking-widest text-navy-900/70">Our Commitment</span>
+              <h3 class="font-serif text-2xl font-bold text-navy-900">Our Mission</h3>
+            </div>
+          </div>
+          <p class="font-serif text-base sm:text-lg text-slate-700 leading-relaxed border-l-4 border-navy-900 pl-4">
+            Don Bosco English Medium School, Kuarmunda is committed to providing a nurturing environment that forms young people as men and women for others. Rooted in the human and spiritual values of love, freedom, justice, and equality, the School empowers students to live with integrity, serve with compassion, and make a meaningful difference in their own lives and in society.
+          </p>
+        </article>
+      </div>
+
+      <!-- 3 Salesian Pillars -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="rounded-xl p-4 shadow-card flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-gold-100 text-navy-900 flex items-center justify-center shrink-0">
+            <i class="fa-regular fa-lightbulb text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-serif font-bold text-navy-900 text-base">Reason</h4>
+            <p class="text-xs text-slate-600">Critical thinking, dialogue, and clarity of mind.</p>
+          </div>
+        </div>
+        <div class="rounded-xl p-4 shadow-card flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-gold-100 text-navy-900 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-hands-praying text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-serif font-bold text-navy-900 text-base">Religion</h4>
+            <p class="text-xs text-slate-600">Moral integrity, faith, and respect for all.</p>
+          </div>
+        </div>
+        <div class="rounded-xl p-4 shadow-card flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-lg bg-gold-100 text-navy-900 flex items-center justify-center shrink-0">
+            <i class="fa-regular fa-heart text-lg"></i>
+          </div>
+          <div>
+            <h4 class="font-serif font-bold text-navy-900 text-base">Kindness</h4>
+            <p class="text-xs text-slate-600">Compassion, empathy, and joyful service.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 4.6 MESSAGES FROM OUR LEADERSHIP -->
   <section id="leadership"
     class="relative overflow-hidden bg-gradient-to-b from-cream to-white py-16 lg:py-20 border-b border-slate-100">
@@ -665,11 +793,8 @@
         </div>
 
         <div class="mt-2 flex items-center justify-center gap-3">
-          <svg class="h-12 w-12 text-gold-500" viewBox="0 0 48 48" fill="currentColor">
-            <path
-              d="M40 4C22 6 10 18 8 34l-4 10 3 1 5-8c3 1 7 1 11-1 10-5 15-17 17-32zM14 36c4-10 12-18 22-24-6 8-12 16-22 24z" />
-          </svg>
-          <h2 class="font-serif text-4xl font-bold text-navy-900 sm:text-6xl">Our Leadership</h2>
+          <i class="fa-solid fa-feather-pointed text-4xl text-gold-500"></i>
+          <h2 class="font-serif text-3xl font-extrabold text-navy-900 sm:text-5xl">Our Leadership</h2>
         </div>
 
         <div class="mt-3 flex items-center justify-center gap-3">
@@ -699,11 +824,7 @@
           <!-- Text -->
           <div class="flex flex-1 flex-col">
             <div class="flex items-center gap-2">
-              <svg class="h-9 w-9 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="8" r="3.5" />
-                <path d="M5 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M12 14.5l-1.5 3 1.5 3 1.5-3z" />
-              </svg>
+              <i class="fa-solid fa-user-tie text-2xl text-gold-500"></i>
               <span
                 class="rounded-md bg-gradient-to-r from-gold-500 to-[#e0b45c] px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-navy-900 sm:text-sm">Director's
                 Message</span>
@@ -742,10 +863,7 @@
           <!-- Text -->
           <div class="flex flex-1 flex-col">
             <div class="flex items-center gap-2">
-              <svg class="h-9 w-9 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14" />
-              </svg>
+              <i class="fa-solid fa-book-open text-2xl text-navy-900"></i>
               <span
                 class="rounded-md bg-navy-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-white sm:text-sm">Principal's
                 Message</span>
@@ -775,10 +893,7 @@
         <a href="#"
           class="group inline-flex items-center gap-2 rounded-full bg-navy-900 px-8 py-3 text-sm font-semibold text-white shadow-lg shadow-navy-900/30 transition hover:-translate-y-0.5 hover:bg-[#1a3a80]">
           Read Full Messages
-          <svg class="h-4 w-4 transition group-hover:translate-x-1" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M13 6l6 6-6 6" />
-          </svg>
+          <i class="fa-solid fa-arrow-right text-xs transition group-hover:translate-x-1"></i>
         </a>
         <span class="hidden h-px w-40 bg-gold-500/70 sm:block"></span>
       </div>
@@ -796,7 +911,7 @@
     </svg>
 
     <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-      <div class="grid gap-8 lg:grid-cols-12">
+      <div class="grid gap-8 lg:grid-cols-12 items-stretch">
 
         <!-- Left image (hexagon-ish) -->
         <div class="relative hidden lg:col-span-4 lg:block xl:col-span-3">
@@ -816,24 +931,15 @@
           <div class="text-center">
             <div class="flex items-center justify-center gap-4">
               <span class="h-px w-12 bg-gold-500 sm:w-20"></span>
-              <svg class="h-9 w-9 text-gold-500" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="1.5" stroke-linejoin="round">
-                <path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14" />
-              </svg>
+              <i class="fa-solid fa-user-tie text-2xl text-gold-500"></i>
               <p class="text-sm font-semibold uppercase tracking-[0.45em] text-navy-900 sm:text-lg">Academics</p>
               <span class="h-px w-12 bg-gold-500 sm:w-20"></span>
             </div>
 
             <div class="mt-2 flex items-center justify-center gap-3">
-              <svg class="hidden h-16 w-10 text-gold-500 sm:block" viewBox="0 0 40 70" fill="currentColor">
-                <path
-                  d="M30 2c-14 8-20 28-14 50-6-6-10-14-10-26C6 14 16 6 30 2zM22 14c-6 6-8 16-4 28-4-4-6-10-6-18 0-4 4-8 10-10z" />
-              </svg>
-              <h2 class="font-serif text-4xl font-extrabold text-navy-900 sm:text-6xl">ICSE Curriculum</h2>
-              <svg class="hidden h-16 w-10 -scale-x-100 text-gold-500 sm:block" viewBox="0 0 40 70" fill="currentColor">
-                <path
-                  d="M30 2c-14 8-20 28-14 50-6-6-10-14-10-26C6 14 16 6 30 2zM22 14c-6 6-8 16-4 28-4-4-6-10-6-18 0-4 4-8 10-10z" />
-              </svg>
+              <i class="fa-solid fa-award hidden text-3xl text-gold-500 sm:inline-block"></i>
+              <h2 class="font-serif text-3xl font-extrabold text-navy-900 sm:text-5xl">ICSE Curriculum</h2>
+              <i class="fa-solid fa-award hidden text-3xl text-gold-500 sm:inline-block"></i>
             </div>
             <p class="mt-2 font-serif text-base italic text-navy-900 sm:text-xl">A holistic and value-based education
               for the all-round development of every child.</p>
@@ -928,10 +1034,7 @@
             <!-- Right: resources -->
             <aside class="border-gold-500/70 xl:col-span-5 xl:border-l xl:pl-6">
               <div class="relative flex items-center gap-3 overflow-hidden rounded-lg bg-navy-900 px-4 py-4 text-white">
-                <svg class="h-9 w-9 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                  stroke-linejoin="round" stroke-linecap="round">
-                  <path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7M9 8h2" />
-                </svg>
+                <i class="fa-regular fa-file-lines text-2xl shrink-0 text-gold-400"></i>
                 <h2 class="font-serif text-xl font-bold sm:text-2xl">Academic Resources</h2>
                 <span class="absolute -right-6 -top-6 h-12 w-12 rotate-45 bg-gold-500"></span>
               </div>
@@ -1042,18 +1145,14 @@
     </svg>
 
     <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-      <div class="grid gap-8 lg:grid-cols-12">
+      <div class="grid gap-8 lg:grid-cols-12 items-stretch">
 
         <!-- LEFT: Events -->
         <div class="lg:col-span-8 lg:border-r lg:border-slate-200 lg:pr-8">
 
           <!-- Heading -->
           <div class="flex items-start gap-4">
-            <svg class="mt-1 h-12 w-12 shrink-0 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-              stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="5" width="18" height="16" rx="2" />
-              <path d="M8 3v4M16 3v4M3 10h18M7 14h2M11 14h2M15 14h2M7 17h2M11 17h2M15 17h2" />
-            </svg>
+            <i class="fa-regular fa-calendar-days mt-1 text-4xl shrink-0 text-gold-400"></i>
             <div class="flex-1">
               <div class="flex items-center gap-4">
                 <h2 class="font-serif text-3xl font-bold text-navy-900 sm:text-5xl">School Events & Happenings</h2>
@@ -1066,11 +1165,11 @@
             </div>
           </div>
 
-          <!-- Featured -->
-          <article class="mt-6 grid overflow-hidden rounded-2xl bg-navy-900 shadow-xl md:grid-cols-12">
+          <!-- Featured Event Carousel -->
+          <article id="eventCarousel" class="mt-6 grid overflow-hidden rounded-2xl bg-navy-900 shadow-xl md:grid-cols-12">
             <div class="relative h-56 bg-slate-300 md:col-span-6 md:h-auto md:min-h-[20rem]">
-              <img src="assets/img/sports/sports-1.png"
-                alt="Annual Sports Day 2026" class="absolute inset-0 h-full w-full object-cover" />
+              <img id="eventSlideImg" src="assets/img/sports/sports-1.png"
+                alt="Annual Sports Day 2026" class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500" />
             </div>
             <div
               class="relative flex flex-col items-start justify-center p-6 text-white md:col-span-6 md:border-l-4 md:border-gold-400 md:pl-8">
@@ -1081,7 +1180,7 @@
                 </svg>
                 Featured Event
               </span>
-              <p class="mt-4 flex items-center gap-2 text-base">
+              <p id="eventSlideDate" class="mt-4 flex items-center gap-2 text-base">
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                   stroke-linecap="round">
                   <rect x="3" y="5" width="18" height="16" rx="2" />
@@ -1089,19 +1188,26 @@
                 </svg>
                 28 Nov 2026
               </p>
-              <h3 class="mt-1 font-serif text-3xl font-bold leading-tight sm:text-4xl">Annual Sports Day 2026</h3>
-              <p class="mt-3 text-sm leading-relaxed text-slate-100 sm:text-base">
+              <h3 id="eventSlideTitle" class="mt-1 font-serif text-3xl font-bold leading-tight sm:text-4xl">Annual Sports Day 2026</h3>
+              <p id="eventSlideDesc" class="mt-3 text-sm leading-relaxed text-slate-100 sm:text-base">
                 A day of energy, teamwork and sportsmanship as our students showcased their skills and spirit on the
                 field.
               </p>
-              <a href="#"
-                class="mt-5 inline-flex items-center gap-2 rounded-lg bg-gold-400 px-5 py-2.5 font-serif text-base font-semibold text-navy-900 transition hover:brightness-95">
-                Read More
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
-              </a>
+              <div class="mt-5 flex w-full items-center justify-between gap-4">
+                <a href="#"
+                  class="inline-flex items-center gap-2 rounded-lg bg-gold-400 px-5 py-2.5 font-serif text-base font-semibold text-navy-900 transition hover:brightness-95">
+                  Read More
+                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <div class="flex items-center gap-2">
+                  <button id="eventPrev" aria-label="Previous event" class="w-8 h-8 rounded-full bg-white/15 hover:bg-gold-400 hover:text-navy-900 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                  </button>
+                  <button id="eventNext" aria-label="Next event" class="w-8 h-8 rounded-full bg-white/15 hover:bg-gold-400 hover:text-navy-900 text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                  </button>
+                </div>
+              </div>
             </div>
           </article>
 
@@ -1125,10 +1231,7 @@
                   <h4 class="font-serif text-lg font-bold text-navy-900">Cultural Celebration</h4>
                   <span
                     class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-100 text-navy-900">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
               </div>
@@ -1151,10 +1254,7 @@
                   <h4 class="font-serif text-lg font-bold text-navy-900">Science Exhibition</h4>
                   <span
                     class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-100 text-navy-900">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
               </div>
@@ -1178,10 +1278,7 @@
                   </h4>
                   <span
                     class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-100 text-navy-900">
-                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
                   </span>
                 </div>
               </div>
@@ -1194,10 +1291,7 @@
             <a href="#"
               class="inline-flex items-center gap-2 rounded-full bg-navy-900 px-8 py-3 font-serif text-base font-semibold text-white shadow-lg transition hover:bg-[#1a3a80]">
               View All Events
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
             </a>
             <span class="hidden h-0.5 w-36 bg-gold-400 sm:block"></span>
           </div>
@@ -1208,10 +1302,7 @@
           <div class="flex w-full flex-col overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-200">
 
             <div class="relative flex items-center gap-3 bg-navy-900 px-5 py-5 text-white">
-              <svg class="h-10 w-10 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 10v4h3l8 5V5L6 10zM18 9a4 4 0 0 1 0 6M20 6.5a8 8 0 0 1 0 11M6 14l1.5 6h2.5L9 15" />
-              </svg>
+              <i class="fa-solid fa-bullhorn text-2xl shrink-0 text-gold-400"></i>
               <h3 class="font-serif text-2xl font-bold sm:text-3xl">Latest Notice Board</h3>
               <span class="absolute -right-7 -top-7 h-14 w-14 rotate-45 bg-gold-400"></span>
             </div>
@@ -1228,12 +1319,9 @@
                   <span class="flex-1 font-serif text-base font-bold leading-snug text-navy-900 sm:text-lg">
                     Admission Open for Session 2026 – 27
                     <span
-                      class="ml-1 rounded-full bg-red-600 px-2.5 py-0.5 align-middle font-sans text-xs font-semibold text-white">New</span>
+                      class="ml-1 rounded-full bg-red-600 px-2.5 py-0.5 align-middle font-sans text-xs font-semibold text-white animate-pulse">New</span>
                   </span>
-                  <svg class="h-5 w-5 shrink-0 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+                  <i class="fa-solid fa-arrow-right text-sm shrink-0 text-navy-900"></i>
                 </a>
               </li>
               <li>
@@ -1247,12 +1335,9 @@
                   <span class="flex-1 font-serif text-base font-bold leading-snug text-navy-900 sm:text-lg">
                     Academic Calendar 2026 – 27
                     <span
-                      class="ml-1 rounded-full bg-red-600 px-2.5 py-0.5 align-middle font-sans text-xs font-semibold text-white">New</span>
+                      class="ml-1 rounded-full bg-red-600 px-2.5 py-0.5 align-middle font-sans text-xs font-semibold text-white animate-pulse">New</span>
                   </span>
-                  <svg class="h-5 w-5 shrink-0 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+                  <i class="fa-solid fa-arrow-right text-sm shrink-0 text-navy-900"></i>
                 </a>
               </li>
               <li>
@@ -1265,10 +1350,7 @@
                   <span class="h-12 w-px bg-slate-300"></span>
                   <span class="flex-1 font-serif text-base font-bold leading-snug text-navy-900 sm:text-lg">Examination
                     Notice (Classes VI – X)</span>
-                  <svg class="h-5 w-5 shrink-0 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+                  <i class="fa-solid fa-arrow-right text-sm shrink-0 text-navy-900"></i>
                 </a>
               </li>
               <li>
@@ -1281,10 +1363,7 @@
                   <span class="h-12 w-px bg-slate-300"></span>
                   <span class="flex-1 font-serif text-base font-bold leading-snug text-navy-900 sm:text-lg">Inter-House
                     Sports Meet – Schedule</span>
-                  <svg class="h-5 w-5 shrink-0 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+                  <i class="fa-solid fa-arrow-right text-sm shrink-0 text-navy-900"></i>
                 </a>
               </li>
               <li>
@@ -1297,10 +1376,7 @@
                   <span class="h-12 w-px bg-slate-300"></span>
                   <span class="flex-1 font-serif text-base font-bold leading-snug text-navy-900 sm:text-lg">Parents’
                     Meeting – Class X</span>
-                  <svg class="h-5 w-5 shrink-0 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
+                  <i class="fa-solid fa-arrow-right text-sm shrink-0 text-navy-900"></i>
                 </a>
               </li>
             </ul>
@@ -1309,10 +1385,7 @@
               <a href="#"
                 class="inline-flex items-center gap-2 rounded-lg border-2 border-navy-900 bg-white px-8 py-2.5 font-serif text-base font-semibold text-navy-900 transition hover:bg-navy-900 hover:text-white">
                 View All Notices
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-                  stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
               </a>
             </div>
           </div>
@@ -1348,8 +1421,7 @@
             GALLERY</span>
           <span class="h-[1px] w-14 bg-gold-500"></span>
         </div>
-        <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-navy-900 mb-2">
-          Moments That Tell Our Story
+        <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-navy-900 mb-2">`n          Moments That Tell Our Story
         </h2>
         <p class="font-serif italic text-slate-600 text-sm sm:text-base">
           A glimpse of our events, activities and campus life.
@@ -1615,14 +1687,75 @@
         searchClose.addEventListener('click', () => searchBar.classList.add('hidden'));
       }
 
-      // Show hero banner photo after 1 second
+      // Hero Banner Carousel (shows first photo after 1s, then auto-slides)
+      const heroSlides = document.querySelectorAll('.hero-slide');
+      const heroDots = document.querySelectorAll('#heroDots button');
+      let heroIdx = 0;
+
+      function showHeroSlide(index) {
+        heroIdx = (index + heroSlides.length) % heroSlides.length;
+        heroSlides.forEach((img, i) => {
+          img.classList.toggle('opacity-100', i === heroIdx);
+          img.classList.toggle('opacity-0', i !== heroIdx);
+        });
+        heroDots.forEach((dot, i) => {
+          dot.classList.toggle('bg-gold-400', i === heroIdx);
+          dot.classList.toggle('bg-white/60', i !== heroIdx);
+        });
+      }
+
       setTimeout(() => {
-        const heroImg = document.getElementById('heroBannerPhoto');
-        if (heroImg) {
-          heroImg.classList.remove('opacity-0');
-          heroImg.classList.add('opacity-100');
-        }
+        showHeroSlide(0);
+        setInterval(() => showHeroSlide(heroIdx + 1), 5000);
       }, 1000);
+
+      document.getElementById('heroPrev')?.addEventListener('click', () => showHeroSlide(heroIdx - 1));
+      document.getElementById('heroNext')?.addEventListener('click', () => showHeroSlide(heroIdx + 1));
+      heroDots.forEach((dot) => {
+        dot.addEventListener('click', () => showHeroSlide(Number(dot.dataset.slide)));
+      });
+
+      // Featured Event Carousel
+      const featuredEvents = [
+        {
+          img: 'assets/img/sports/sports-1.png',
+          date: '28 Nov 2026',
+          title: 'Annual Sports Day 2026',
+          desc: 'A day of energy, teamwork and sportsmanship as our students showcased their skills and spirit on the field.'
+        },
+        {
+          img: 'assets/img/annual-day-2024/img-1057.jpg',
+          date: '14 Nov 2026',
+          title: 'Annual Day Celebration',
+          desc: 'A vibrant showcase of dance, drama, and music celebrating our students’ creativity and cultural heritage.'
+        },
+        {
+          img: 'assets/img/stories/science.png',
+          date: '22 Oct 2026',
+          title: 'Science & Art Exhibition',
+          desc: 'Young innovators presented working models, experiments, and artistic creations to parents and guests.'
+        }
+      ];
+      let eventIdx = 0;
+      const eventImg = document.getElementById('eventSlideImg');
+      const eventDate = document.getElementById('eventSlideDate');
+      const eventTitle = document.getElementById('eventSlideTitle');
+      const eventDesc = document.getElementById('eventSlideDesc');
+
+      function showEventSlide(index) {
+        eventIdx = (index + featuredEvents.length) % featuredEvents.length;
+        const item = featuredEvents[eventIdx];
+        if (eventImg) eventImg.src = item.img;
+        if (eventTitle) eventTitle.textContent = item.title;
+        if (eventDesc) eventDesc.textContent = item.desc;
+        if (eventDate) {
+          eventDate.innerHTML = `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> ${item.date}`;
+        }
+      }
+
+      document.getElementById('eventPrev')?.addEventListener('click', () => showEventSlide(eventIdx - 1));
+      document.getElementById('eventNext')?.addEventListener('click', () => showEventSlide(eventIdx + 1));
+      setInterval(() => showEventSlide(eventIdx + 1), 5000);
     });
   </script>
 
