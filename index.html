@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap"
     rel="stylesheet" />
 
   <!-- Font Awesome 6 -->
@@ -41,8 +41,8 @@
             cream: '#FAF9F6',
           },
           fontFamily: {
-            serif: ['Playfair Display', 'Georgia', 'serif'],
-            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            serif: ['Poppins', 'sans-serif'],
+            sans: ['Poppins', 'sans-serif'],
           },
           boxShadow: {
             card: '0 4px 20px -2px rgba(10, 38, 71, 0.08)',
@@ -55,7 +55,7 @@
 
   <style>
     body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-family: "Poppins", sans-serif;
       background-color: #FAF9F6;
       color: #0A2647;
       overflow-x: hidden;
@@ -65,7 +65,7 @@
     h2,
     h3,
     .font-serif {
-      font-family: 'Playfair Display', Georgia, serif;
+      font-family: "Poppins", sans-serif;
     }
 
     .hero-gradient {
@@ -130,15 +130,37 @@
     .hover-lift:hover {
       transform: translateY(-4px);
     }
-      /* Glassmorphism effect across all sections & cards */
+
+    /* Glassmorphism effect across all sections & cards */
     section article,
-    section aside > div,
+    section aside>div,
     section .shadow-card,
     section .shadow-elevated {
       background-color: rgba(255, 255, 255, 0.72);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* ===== Unified background for ALL sections ===== */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(229, 169, 34, 0.14), transparent 40%),
+        radial-gradient(circle at 88% 32%, rgba(24, 71, 125, 0.10), transparent 42%),
+        radial-gradient(circle at 30% 85%, rgba(244, 196, 78, 0.12), transparent 40%),
+        radial-gradient(rgba(10, 38, 71, 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(180deg, #FFFFFF 0%, #FAF9F6 50%, #FBF8F2 100%);
+    }
+
+    section:not(#home) {
+      background: transparent !important;
+      background-image: none !important;
+      border-top: 1px solid rgba(10, 38, 71, 0.06);
     }
   </style>
   <noscript>
@@ -147,17 +169,18 @@
         opacity: 1 !important;
         transform: none !important
       }
-        /* Glassmorphism effect across all sections & cards */
-    section article,
-    section aside > div,
-    section .shadow-card,
-    section .shadow-elevated {
-      background-color: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-    }
-  </style>
+
+      /* Glassmorphism effect across all sections & cards */
+      section article,
+      section aside>div,
+      section .shadow-card,
+      section .shadow-elevated {
+        background-color: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+      }
+    </style>
   </noscript>
 </head>
 
@@ -350,20 +373,20 @@
         </div>
         <!-- Admissions -->
         <div class="relative group">
-          <a href="#events"
+          <a href="#admissions"
             class="flex w-full shrink-0 items-center justify-between gap-2 border-t border-white/10 px-4 py-3 text-base transition hover:bg-navy-800 lg:inline-flex lg:w-auto lg:justify-start lg:border-t-0 lg:px-3 xl:px-4">
             Admissions <i
               class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
           </a>
           <div
             class="invisible absolute left-0 top-full z-50 hidden w-56 translate-y-2 rounded-b-lg border-t-2 border-gold-400 bg-white text-navy-900 opacity-0 shadow-elevated transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 lg:block">
-            <a href="#events"
+            <a href="#admissions"
               class="block px-4 py-2.5 text-sm text-navy-900 hover:bg-gold-50 border-b border-slate-100">Admission
               Process</a>
-            <a href="#contact"
+            <a href="#admissions"
               class="block px-4 py-2.5 text-sm text-navy-900 hover:bg-gold-50 border-b border-slate-100">Fee
               Structure</a>
-            <a href="#contact" class="block px-4 py-2.5 text-sm text-navy-900 hover:bg-gold-50">Apply Online</a>
+            <a href="#admissions" class="block px-4 py-2.5 text-sm text-navy-900 hover:bg-gold-50">Apply Online</a>
           </div>
         </div>
         <!-- Student Life -->
@@ -432,22 +455,24 @@
     <div class="relative flex items-center overflow-hidden min-h-[460px] sm:min-h-[520px] lg:min-h-[560px]">
       <!-- Hero Carousel Slides -->
       <div id="heroCarousel" class="absolute inset-0">
-        <img id="heroBannerPhoto" src="assets/img/campus/campus.jpg"
-          alt="Don Bosco English Medium School Campus" class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
-        <img src="assets/img/hero/img-0976.jpg"
-          alt="Don Bosco School Students" class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
-        <img src="assets/img/hero/img-1050.jpg"
-          alt="Don Bosco Classroom" class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
-        <img src="assets/img/hero/img-1114.jpg"
-          alt="Don Bosco Campus Life" class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
+        <img id="heroBannerPhoto" src="assets/img/campus/campus.jpg" alt="Don Bosco English Medium School Campus"
+          class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
+        <img src="assets/img/hero/img-0976.jpg" alt="Don Bosco School Students"
+          class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
+        <img src="assets/img/hero/img-1050.jpg" alt="Don Bosco Classroom"
+          class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
+        <img src="assets/img/hero/img-1114.jpg" alt="Don Bosco Campus Life"
+          class="hero-slide absolute inset-0 h-full w-full object-cover object-center opacity-0 transition-opacity duration-700" />
       </div>
       <div class="hero-gradient absolute inset-0"></div>
 
       <!-- Hero Carousel Controls -->
-      <button id="heroPrev" aria-label="Previous slide" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-navy-900/60 hover:bg-navy-900 text-white flex items-center justify-center transition">
+      <button id="heroPrev" aria-label="Previous slide"
+        class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-navy-900/60 hover:bg-navy-900 text-white flex items-center justify-center transition">
         <i class="fa-solid fa-chevron-left text-xs"></i>
       </button>
-      <button id="heroNext" aria-label="Next slide" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-navy-900/60 hover:bg-navy-900 text-white flex items-center justify-center transition">
+      <button id="heroNext" aria-label="Next slide"
+        class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 rounded-full bg-navy-900/60 hover:bg-navy-900 text-white flex items-center justify-center transition">
         <i class="fa-solid fa-chevron-right text-xs"></i>
       </button>
       <div id="heroDots" class="absolute bottom-16 right-6 z-20 flex items-center gap-2">
@@ -472,7 +497,7 @@
               class="inline-flex items-center gap-3 rounded-full bg-navy-900 px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-navy-800">
               <i class="fa-solid fa-book-open"></i> Explore Our School <i class="fa-solid fa-chevron-right text-xs"></i>
             </a>
-            <a href="#contact"
+            <a href="#admissions"
               class="inline-flex items-center gap-3 rounded-full border-2 border-navy-900 bg-white/90 px-6 py-3 text-sm font-semibold text-navy-900 shadow-md transition hover:bg-navy-900 hover:text-white">
               <i class="fa-solid fa-pen-to-square"></i> Apply for Admission <i
                 class="fa-solid fa-chevron-right text-xs"></i>
@@ -549,7 +574,8 @@
             <p class="text-[11px] font-bold tracking-[0.22em] text-slate-500 uppercase mb-2">
               MORE THAN A SCHOOL
             </p>
-            <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-navy-900 leading-tight mb-4">`n              Where Learning<br />Meets Life
+            <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-navy-900 leading-tight mb-4">
+              Where Learning<br />Meets Life
             </h2>
             <p class="text-sm text-slate-600 leading-relaxed mb-6">
               At Don Bosco English Medium School, Kuarmunda, we believe education goes beyond the classroom. We nurture
@@ -562,8 +588,8 @@
             </a>
           </div>
           <div class="relative h-64 md:col-span-6 md:h-auto md:min-h-[18rem]">
-            <img src="assets/img/hero/img-0976.jpg"
-              alt="Don Bosco School Campus" class="absolute inset-0 w-full h-full object-cover" />
+            <img src="assets/img/hero/img-0976.jpg" alt="Don Bosco School Campus"
+              class="absolute inset-0 w-full h-full object-cover" />
             <div class="hidden md:block absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-slate-50 to-transparent">
             </div>
           </div>
@@ -643,8 +669,8 @@
 
         <a href="#gallery"
           class="lg:col-span-3 bg-slate-50 hover:bg-gold-50/50 rounded-2xl border border-slate-200 overflow-hidden flex items-center justify-between pr-4 transition group">
-          <img src="assets/img/award/award.jpg"
-            alt="Nurturing Future Leaders" class="w-24 self-stretch min-h-[76px] object-cover shrink-0" />
+          <img src="assets/img/award/award.jpg" alt="Nurturing Future Leaders"
+            class="w-24 self-stretch min-h-[76px] object-cover shrink-0" />
           <div class="px-3">
             <span class="font-serif font-bold text-sm text-navy-900 leading-snug block">Nurturing<br />Future
               Leaders</span>
@@ -659,11 +685,13 @@
   </section>
 
   <!-- 4.55 VISION & MISSION SECTION -->
-  <section id="vision-mission" class="relative overflow-hidden bg-gradient-to-b from-white to-cream py-16 border-b border-slate-100">
+  <section id="vision-mission"
+    class="relative overflow-hidden bg-gradient-to-b from-white to-cream py-16 border-b border-slate-100">
     <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
       <!-- Heading -->
       <div class="text-center max-w-2xl mx-auto mb-12">
-        <div class="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase mb-2">
+        <div
+          class="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase mb-2">
           <span class="h-[1px] w-12 bg-gold-500"></span>
           <span>OUR PURPOSE</span>
           <span class="h-[1px] w-12 bg-gold-500"></span>
@@ -681,7 +709,8 @@
         <!-- Vision Card -->
         <article class="rounded-2xl p-7 sm:p-8 shadow-card hover-lift">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-12 h-12 rounded-xl bg-gold-400 text-navy-900 flex items-center justify-center text-xl shadow-sm shrink-0">
+            <div
+              class="w-12 h-12 rounded-xl bg-gold-400 text-navy-900 flex items-center justify-center text-xl shadow-sm shrink-0">
               <i class="fa-solid fa-eye"></i>
             </div>
             <div>
@@ -690,14 +719,17 @@
             </div>
           </div>
           <p class="font-serif text-base sm:text-lg text-slate-700 leading-relaxed border-l-4 border-gold-400 pl-4">
-            To form young men and women of faith, scholarship, leadership, and service in the Catholic and Salesian tradition, fostering a culture of excellence and core values of respect, justice, and care for the whole person.
+            To form young men and women of faith, scholarship, leadership, and service in the Catholic and Salesian
+            tradition, fostering a culture of excellence and core values of respect, justice, and care for the whole
+            person.
           </p>
         </article>
 
         <!-- Mission Card -->
         <article class="rounded-2xl p-7 sm:p-8 shadow-card hover-lift">
           <div class="flex items-center gap-3 mb-4">
-            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl shadow-sm shrink-0">
+            <div
+              class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl shadow-sm shrink-0">
               <i class="fa-solid fa-bullseye"></i>
             </div>
             <div>
@@ -706,7 +738,10 @@
             </div>
           </div>
           <p class="font-serif text-base sm:text-lg text-slate-700 leading-relaxed border-l-4 border-navy-900 pl-4">
-            Don Bosco English Medium School, Kuarmunda is committed to providing a nurturing environment that forms young people as men and women for others. Rooted in the human and spiritual values of love, freedom, justice, and equality, the School empowers students to live with integrity, serve with compassion, and make a meaningful difference in their own lives and in society.
+            Don Bosco English Medium School, Kuarmunda is committed to providing a nurturing environment that forms
+            young people as men and women for others. Rooted in the human and spiritual values of love, freedom,
+            justice, and equality, the School empowers students to live with integrity, serve with compassion, and make
+            a meaningful difference in their own lives and in society.
           </p>
         </article>
       </div>
@@ -816,8 +851,7 @@
             <div
               class="absolute -left-3 top-3 h-full w-full -rotate-3 rounded-[2rem] bg-gradient-to-br from-gold-500/70 to-gold-500/20">
             </div>
-            <img src="assets/leadership.svg"
-              alt="Fr. Joseph Minj, SDB"
+            <img src="assets/leadership.svg" alt="Fr. Joseph Minj, SDB"
               class="relative h-full w-full rounded-[2rem] border-4 border-white object-cover shadow-lg bg-slate-200" />
           </div>
 
@@ -855,8 +889,7 @@
             <div
               class="absolute -left-3 top-3 h-full w-full -rotate-3 rounded-[2rem] bg-gradient-to-br from-sky-300/70 to-sky-100">
             </div>
-            <img src="assets/img/principal/principal.jpg"
-              alt="Sr. Maria D'Souza, FMA"
+            <img src="assets/img/principal/principal.jpg" alt="Sr. Maria D'Souza, FMA"
               class="relative h-full w-full rounded-[2rem] border-4 border-white object-cover shadow-lg bg-slate-200" />
           </div>
 
@@ -919,8 +952,8 @@
             style="clip-path:polygon(0 0,70% 0,100% 50%,85% 100%,0 100%)"></div>
           <div class="absolute inset-y-9 -left-8 right-3 overflow-hidden bg-slate-200"
             style="clip-path:polygon(0 0,70% 0,100% 50%,85% 100%,0 100%)">
-            <img src="assets/img/hero/img-1050.jpg"
-              alt="Students studying in class" class="h-full w-full object-cover" />
+            <img src="assets/img/hero/img-1050.jpg" alt="Students studying in class"
+              class="h-full w-full object-cover" />
           </div>
         </div>
 
@@ -1133,6 +1166,153 @@
     </div>
   </section>
 
+  <!-- 5.5 ADMISSIONS SECTION -->
+  <section id="admissions"
+    class="relative overflow-hidden bg-gradient-to-b from-[#fbf8f2] to-white py-16 lg:py-20 border-t border-slate-100">
+    <div class="pointer-events-none absolute -top-10 -right-16 h-40 w-56 rounded-bl-[100%] bg-navy-900/5"></div>
+    <div
+      class="pointer-events-none absolute -bottom-10 -left-16 h-40 w-52 rounded-tr-[100%] border-r-[4px] border-t-[4px] border-gold-500/40">
+    </div>
+
+    <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+      <!-- Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div
+          class="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase mb-2">
+          <span class="h-[1px] w-12 bg-gold-500"></span>
+          <span>JOIN OUR FAMILY</span>
+          <span class="h-[1px] w-12 bg-gold-500"></span>
+        </div>
+        <h2 class="font-serif text-3xl font-extrabold text-navy-900 sm:text-5xl mb-2">
+          <i class="fa-solid fa-user-plus text-gold-500 mr-2"></i>Admissions 2026 – 27
+        </h2>
+        <p class="font-serif italic text-slate-600 text-sm sm:text-base">
+          Admissions are open for Nursery to Class IX. Begin your child's Salesian journey in four simple steps.
+        </p>
+      </div>
+
+      <!-- Steps -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+        <article class="relative rounded-2xl p-6 shadow-card hover-lift">
+          <span
+            class="absolute -top-4 left-6 flex h-9 w-9 items-center justify-center rounded-full bg-gold-400 font-bold text-navy-900 shadow">1</span>
+          <div
+            class="mt-3 mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400 text-xl"><i
+              class="fa-solid fa-circle-info"></i></div>
+          <h3 class="font-serif text-lg font-bold text-navy-900 mb-1">Enquire</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Visit the school office or contact us by phone or email to
+            collect the admission form.</p>
+        </article>
+        <article class="relative rounded-2xl p-6 shadow-card hover-lift">
+          <span
+            class="absolute -top-4 left-6 flex h-9 w-9 items-center justify-center rounded-full bg-gold-400 font-bold text-navy-900 shadow">2</span>
+          <div
+            class="mt-3 mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400 text-xl"><i
+              class="fa-solid fa-file-pen"></i></div>
+          <h3 class="font-serif text-lg font-bold text-navy-900 mb-1">Submit Form</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Fill in the form and submit it with the required documents
+            at the school office.</p>
+        </article>
+        <article class="relative rounded-2xl p-6 shadow-card hover-lift">
+          <span
+            class="absolute -top-4 left-6 flex h-9 w-9 items-center justify-center rounded-full bg-gold-400 font-bold text-navy-900 shadow">3</span>
+          <div
+            class="mt-3 mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400 text-xl"><i
+              class="fa-solid fa-comments"></i></div>
+          <h3 class="font-serif text-lg font-bold text-navy-900 mb-1">Interaction</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">A friendly interaction with the child and parents, with a
+            basic assessment for higher classes.</p>
+        </article>
+        <article class="relative rounded-2xl p-6 shadow-card hover-lift">
+          <span
+            class="absolute -top-4 left-6 flex h-9 w-9 items-center justify-center rounded-full bg-gold-400 font-bold text-navy-900 shadow">4</span>
+          <div
+            class="mt-3 mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-navy-900 text-gold-400 text-xl"><i
+              class="fa-solid fa-circle-check"></i></div>
+          <h3 class="font-serif text-lg font-bold text-navy-900 mb-1">Confirm Admission</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">On selection, complete the fee formalities to confirm your
+            child's seat.</p>
+        </article>
+      </div>
+
+      <!-- Documents + Enquiry form -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Documents -->
+        <article class="lg:col-span-5 rounded-2xl p-7 shadow-card">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-gold-400 text-navy-900 text-lg"><i
+                class="fa-regular fa-folder-open"></i></div>
+            <h3 class="font-serif text-2xl font-bold text-navy-900">Documents Required</h3>
+          </div>
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check mt-1 text-gold-600"></i> Birth certificate
+              of the child</li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check mt-1 text-gold-600"></i> Previous class
+              report card (Class I onwards)</li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check mt-1 text-gold-600"></i> Transfer
+              Certificate from the last school (if applicable)</li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check mt-1 text-gold-600"></i> Recent
+              passport-size photographs of the child and parents</li>
+            <li class="flex items-start gap-2.5"><i class="fa-solid fa-check mt-1 text-gold-600"></i> Address proof of
+              parent / guardian</li>
+          </ul>
+          <p class="mt-4 text-xs italic text-slate-500">* Please confirm the final list and fee details with the school
+            office.</p>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a href="tel:+917061437802"
+              class="inline-flex items-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-800"><i
+                class="fa-solid fa-phone"></i> Call Office</a>
+            <a href="#"
+              class="inline-flex items-center gap-2 rounded-full border-2 border-navy-900 px-5 py-2.5 text-sm font-semibold text-navy-900 transition hover:bg-navy-900 hover:text-white"><i
+                class="fa-solid fa-download"></i> Admission Form</a>
+          </div>
+        </article>
+
+        <!-- Enquiry form -->
+        <article class="lg:col-span-7 rounded-2xl p-7 shadow-card">
+          <div class="flex items-center gap-3 mb-4">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-navy-900 text-gold-400 text-lg"><i
+                class="fa-solid fa-paper-plane"></i></div>
+            <div>
+              <h3 class="font-serif text-2xl font-bold text-navy-900 leading-tight">Admission Enquiry</h3>
+              <p class="text-xs text-slate-600">Send your details and we will get back to you.</p>
+            </div>
+          </div>
+          <form id="admissionForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" name="parent" required placeholder="Parent / Guardian Name"
+              class="w-full rounded-lg border border-slate-300 bg-white/90 px-4 py-2.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            <input type="text" name="student" required placeholder="Student Name"
+              class="w-full rounded-lg border border-slate-300 bg-white/90 px-4 py-2.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            <input type="tel" name="phone" required pattern="[0-9+\-\s]{10,15}" placeholder="Phone Number"
+              class="w-full rounded-lg border border-slate-300 bg-white/90 px-4 py-2.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400" />
+            <select name="class" required
+              class="w-full rounded-lg border border-slate-300 bg-white/90 px-4 py-2.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400">
+              <option value="">Applying for Class</option>
+              <option>Nursery</option>
+              <option>LKG</option>
+              <option>UKG</option>
+              <option>Class I</option>
+              <option>Class II</option>
+              <option>Class III</option>
+              <option>Class IV</option>
+              <option>Class V</option>
+              <option>Class VI</option>
+              <option>Class VII</option>
+              <option>Class VIII</option>
+              <option>Class IX</option>
+            </select>
+            <textarea name="message" rows="3" placeholder="Message (optional)"
+              class="sm:col-span-2 w-full rounded-lg border border-slate-300 bg-white/90 px-4 py-2.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400"></textarea>
+            <button type="submit"
+              class="sm:col-span-2 inline-flex items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-bold text-navy-900 shadow-sm transition hover:bg-gold-500">
+              Submit Enquiry <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </form>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <!-- 6. SCHOOL EVENTS & LATEST NOTICE BOARD -->
   <section id="events"
     class="relative overflow-hidden bg-gradient-to-b from-white to-[#fbf8f2] py-16 pb-28 lg:py-20 lg:pb-32 border-t border-slate-100">
@@ -1166,10 +1346,11 @@
           </div>
 
           <!-- Featured Event Carousel -->
-          <article id="eventCarousel" class="mt-6 grid overflow-hidden rounded-2xl bg-navy-900 shadow-xl md:grid-cols-12">
+          <article id="eventCarousel"
+            class="mt-6 grid overflow-hidden rounded-2xl bg-navy-900 shadow-xl md:grid-cols-12">
             <div class="relative h-56 bg-slate-300 md:col-span-6 md:h-auto md:min-h-[20rem]">
-              <img id="eventSlideImg" src="assets/img/sports/sports-1.png"
-                alt="Annual Sports Day 2026" class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500" />
+              <img id="eventSlideImg" src="assets/img/sports/sports-1.png" alt="Annual Sports Day 2026"
+                class="absolute inset-0 h-full w-full object-cover transition-opacity duration-500" />
             </div>
             <div
               class="relative flex flex-col items-start justify-center p-6 text-white md:col-span-6 md:border-l-4 md:border-gold-400 md:pl-8">
@@ -1188,7 +1369,8 @@
                 </svg>
                 28 Nov 2026
               </p>
-              <h3 id="eventSlideTitle" class="mt-1 font-serif text-3xl font-bold leading-tight sm:text-4xl">Annual Sports Day 2026</h3>
+              <h3 id="eventSlideTitle" class="mt-1 font-serif text-3xl font-bold leading-tight sm:text-4xl">Annual
+                Sports Day 2026</h3>
               <p id="eventSlideDesc" class="mt-3 text-sm leading-relaxed text-slate-100 sm:text-base">
                 A day of energy, teamwork and sportsmanship as our students showcased their skills and spirit on the
                 field.
@@ -1200,10 +1382,12 @@
                   <i class="fa-solid fa-arrow-right text-xs"></i>
                 </a>
                 <div class="flex items-center gap-2">
-                  <button id="eventPrev" aria-label="Previous event" class="w-8 h-8 rounded-full bg-white/15 hover:bg-gold-400 hover:text-navy-900 text-white flex items-center justify-center transition">
+                  <button id="eventPrev" aria-label="Previous event"
+                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-gold-400 hover:text-navy-900 text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-chevron-left text-xs"></i>
                   </button>
-                  <button id="eventNext" aria-label="Next event" class="w-8 h-8 rounded-full bg-white/15 hover:bg-gold-400 hover:text-navy-900 text-white flex items-center justify-center transition">
+                  <button id="eventNext" aria-label="Next event"
+                    class="w-8 h-8 rounded-full bg-white/15 hover:bg-gold-400 hover:text-navy-900 text-white flex items-center justify-center transition">
                     <i class="fa-solid fa-chevron-right text-xs"></i>
                   </button>
                 </div>
@@ -1216,8 +1400,8 @@
 
             <a href="#"
               class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-lg">
-              <img src="assets/img/annual-day-2024/img-1057.jpg"
-                alt="Cultural Celebration" class="h-28 w-full bg-slate-200 object-cover" />
+              <img src="assets/img/annual-day-2024/img-1057.jpg" alt="Cultural Celebration"
+                class="h-28 w-full bg-slate-200 object-cover" />
               <div class="flex flex-1 flex-col justify-between p-3">
                 <p class="flex items-center gap-2 text-xs text-slate-700 sm:text-sm">
                   <svg class="h-4 w-4 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1239,8 +1423,8 @@
 
             <a href="#"
               class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-lg">
-              <img src="assets/img/stories/science.png"
-                alt="Science Exhibition" class="h-28 w-full bg-slate-200 object-cover" />
+              <img src="assets/img/stories/science.png" alt="Science Exhibition"
+                class="h-28 w-full bg-slate-200 object-cover" />
               <div class="flex flex-1 flex-col justify-between p-3">
                 <p class="flex items-center gap-2 text-xs text-slate-700 sm:text-sm">
                   <svg class="h-4 w-4 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1262,8 +1446,8 @@
 
             <a href="#"
               class="group flex flex-col overflow-hidden rounded-xl bg-white shadow-md ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-lg">
-              <img src="assets/img/picnic-2025/img-2933.jpg"
-                alt="Environment Awareness Programme" class="h-28 w-full bg-slate-200 object-cover" />
+              <img src="assets/img/picnic-2025/img-2933.jpg" alt="Environment Awareness Programme"
+                class="h-28 w-full bg-slate-200 object-cover" />
               <div class="flex flex-1 flex-col justify-between p-3">
                 <p class="flex items-center gap-2 text-xs text-slate-700 sm:text-sm">
                   <svg class="h-4 w-4 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -1421,7 +1605,8 @@
             GALLERY</span>
           <span class="h-[1px] w-14 bg-gold-500"></span>
         </div>
-        <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-navy-900 mb-2">`n          Moments That Tell Our Story
+        <h2 class="font-serif text-3xl sm:text-5xl font-extrabold text-navy-900 mb-2">
+          Moments That Tell Our Story
         </h2>
         <p class="font-serif italic text-slate-600 text-sm sm:text-base">
           A glimpse of our events, activities and campus life.
@@ -1439,8 +1624,7 @@
             class="hidden sm:block absolute bottom-0 left-0 w-7 h-7 border-b-2 border-l-2 border-gold-400 rounded-bl-md pointer-events-none"></span>
 
           <div class="relative min-h-[340px] flex-1 rounded-2xl overflow-hidden shadow-elevated group">
-            <img src="assets/img/hero/img-1114.jpg"
-              alt="Campus Life"
+            <img src="assets/img/hero/img-1114.jpg" alt="Campus Life"
               class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             <div
               class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-900/80 to-transparent p-6 flex items-end justify-between">
@@ -1463,24 +1647,23 @@
         <!-- Right 2x3 Category Grid -->
         <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-4 py-2">
           <a href="#" class="relative rounded-xl overflow-hidden shadow-card group h-44 hover-lift">
-            <img src="assets/img/sports/sports-2.png"
-              alt="Sports" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <img src="assets/img/sports/sports-2.png" alt="Sports"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             <div
               class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-900/75 to-transparent px-3.5 py-2.5 text-white text-xs sm:text-sm font-semibold flex items-center gap-2">
               <i class="fa-solid fa-trophy text-gold-400"></i> Sports
             </div>
           </a>
           <a href="#" class="relative rounded-xl overflow-hidden shadow-card group h-44 hover-lift">
-            <img src="assets/img/annual-day-2024/img-1057.jpg"
-              alt="Cultural Events" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <img src="assets/img/annual-day-2024/img-1057.jpg" alt="Cultural Events"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             <div
               class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-900/75 to-transparent px-3.5 py-2.5 text-white text-xs sm:text-sm font-semibold flex items-center gap-2">
               <i class="fa-solid fa-masks-theater text-gold-400"></i> Cultural Events
             </div>
           </a>
           <a href="#" class="relative rounded-xl overflow-hidden shadow-card group h-44 hover-lift">
-            <img src="assets/img/stories/science.png"
-              alt="Academic Activities"
+            <img src="assets/img/stories/science.png" alt="Academic Activities"
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             <div
               class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-900/75 to-transparent px-3.5 py-2.5 text-white text-xs sm:text-sm font-semibold flex items-center gap-2">
@@ -1488,8 +1671,7 @@
             </div>
           </a>
           <a href="#" class="relative rounded-xl overflow-hidden shadow-card group h-44 hover-lift">
-            <img src="assets/img/picnic-2025/img-2933.jpg"
-              alt="Social Initiatives"
+            <img src="assets/img/picnic-2025/img-2933.jpg" alt="Social Initiatives"
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             <div
               class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-900/75 to-transparent px-3.5 py-2.5 text-white text-xs sm:text-sm font-semibold flex items-center gap-2">
@@ -1497,8 +1679,7 @@
             </div>
           </a>
           <a href="#" class="relative rounded-xl overflow-hidden shadow-card group h-44 hover-lift">
-            <img src="assets/img/fancy-dress-2024/img-6833.jpg"
-              alt="School Celebrations"
+            <img src="assets/img/fancy-dress-2024/img-6833.jpg" alt="School Celebrations"
               class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             <div
               class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-900/75 to-transparent px-3.5 py-2.5 text-white text-xs sm:text-sm font-semibold flex items-center gap-2">
@@ -1506,8 +1687,8 @@
             </div>
           </a>
           <a href="#" class="relative rounded-xl overflow-hidden shadow-card group h-44 hover-lift">
-            <img src="assets/img/hero/img-1287.jpg"
-              alt="Facilities" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <img src="assets/img/hero/img-1287.jpg" alt="Facilities"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
             <div
               class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-950/95 via-navy-900/75 to-transparent px-3.5 py-2.5 text-white text-xs sm:text-sm font-semibold flex items-center gap-2">
               <i class="fa-solid fa-laptop text-gold-400"></i> Facilities
@@ -1523,6 +1704,171 @@
           View Full Gallery →
         </a>
         <span class="h-[1px] w-20 bg-gold-400"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.5 WHAT OUR STUDENTS SAY -->
+  <section id="testimonials"
+    class="relative overflow-hidden bg-gradient-to-b from-white to-cream py-16 border-t border-slate-100">
+    <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div
+          class="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase mb-2">
+          <span class="h-[1px] w-12 bg-gold-500"></span>
+          <span>STUDENT VOICES</span>
+          <span class="h-[1px] w-12 bg-gold-500"></span>
+        </div>
+        <h2 class="text-3xl font-extrabold text-navy-900 sm:text-5xl mb-2">
+          <i class="fa-solid fa-quote-left text-gold-500 mr-2"></i>What Our Students Say
+        </h2>
+        <p class="italic text-slate-600 text-sm sm:text-base">
+          Hear directly from our students about their learning journey at Don Bosco, Kuarmunda.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="rounded-2xl p-6 shadow-card hover-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold-500 text-sm mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
+              "The teachers at Don Bosco always encourage us to ask questions and think beyond textbooks. Our science
+              labs and library have helped me build real confidence."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+            <div
+              class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-sm shrink-0">
+              A
+            </div>
+            <div>
+              <h4 class="font-bold text-navy-900 text-sm">Ananya Ekka</h4>
+              <p class="text-xs text-slate-500">Class X – ICSE</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl p-6 shadow-card hover-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold-500 text-sm mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
+              "From Annual Sports Day to cultural programmes, every student gets a chance to shine. I have learned
+              teamwork, discipline, and kindness here."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+            <div
+              class="w-10 h-10 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center font-bold text-sm shrink-0">
+              R
+            </div>
+            <div>
+              <h4 class="font-bold text-navy-900 text-sm">Rohan Toppo</h4>
+              <p class="text-xs text-slate-500">Class IX – ICSE</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="rounded-2xl p-6 shadow-card hover-lift flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-1 text-gold-500 text-sm mb-3">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
+              "Don Bosco feels like a second home. Our Principal and teachers care about our studies as well as our
+              values and character."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
+            <div
+              class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-sm shrink-0">
+              S
+            </div>
+            <div>
+              <h4 class="font-bold text-navy-900 text-sm">Sneha Lakra</h4>
+              <p class="text-xs text-slate-500">Class VIII – ICSE</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7.6 FREQUENTLY ASKED QUESTIONS -->
+  <section id="faq" class="relative overflow-hidden bg-cream py-16 border-t border-slate-100">
+    <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div
+          class="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase mb-2">
+          <span class="h-[1px] w-12 bg-gold-500"></span>
+          <span>HAVE QUESTIONS?</span>
+          <span class="h-[1px] w-12 bg-gold-500"></span>
+        </div>
+        <h2 class="text-3xl font-extrabold text-navy-900 sm:text-5xl mb-2">
+          <i class="fa-regular fa-circle-question text-gold-500 mr-2"></i>Frequently Asked Questions
+        </h2>
+        <p class="italic text-slate-600 text-sm sm:text-base">
+          Quick answers for parents and students regarding admissions, academics, and campus life.
+        </p>
+      </div>
+
+      <div class="max-w-4xl mx-auto space-y-4">
+        <details class="group rounded-xl shadow-card p-5 open:ring-2 open:ring-gold-400 transition" open>
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy-900 text-base sm:text-lg">
+            <span>Which board is Don Bosco English Medium School, Kuarmunda affiliated with?</span>
+            <i
+              class="fa-solid fa-chevron-down text-gold-600 transition-transform duration-200 group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            The school is affiliated with the Council for the Indian School Certificate Examinations (CISCE), New Delhi,
+            offering classes from Nursery to Class X (ICSE).
+          </p>
+        </details>
+
+        <details class="group rounded-xl shadow-card p-5 open:ring-2 open:ring-gold-400 transition">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy-900 text-base sm:text-lg">
+            <span>What are the school timings?</span>
+            <i
+              class="fa-solid fa-chevron-down text-gold-600 transition-transform duration-200 group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Monday to Friday: 8:00 AM – 2:30 PM. Saturday: 8:00 AM – 12:00 PM.
+          </p>
+        </details>
+
+        <details class="group rounded-xl shadow-card p-5 open:ring-2 open:ring-gold-400 transition">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy-900 text-base sm:text-lg">
+            <span>How can parents apply for admission for Session 2026 – 27?</span>
+            <i
+              class="fa-solid fa-chevron-down text-gold-600 transition-transform duration-200 group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            Parents can visit the school office at P.O. Kuarmunda, Sundargarh, Odisha – 770039, or contact us at
+            +91-7061437802 / dbemkuarmunda@gmail.com for admission forms and interaction schedules.
+          </p>
+        </details>
+
+        <details class="group rounded-xl shadow-card p-5 open:ring-2 open:ring-gold-400 transition">
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy-900 text-base sm:text-lg">
+            <span>What facilities and co-curricular activities are available?</span>
+            <i
+              class="fa-solid fa-chevron-down text-gold-600 transition-transform duration-200 group-open:rotate-180"></i>
+          </summary>
+          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+            We offer well-equipped Science and Computer Labs, a Library, Smart Classrooms, spacious sports grounds, and
+            regular cultural, literary, and social-service activities.
+          </p>
+        </details>
       </div>
     </div>
   </section>
@@ -1578,7 +1924,7 @@
             <li><a href="#home" class="hover:text-gold-400 transition">› Home</a></li>
             <li><a href="#about" class="hover:text-gold-400 transition">› About Us</a></li>
             <li><a href="#academics" class="hover:text-gold-400 transition">› Academics</a></li>
-            <li><a href="#events" class="hover:text-gold-400 transition">› Admissions</a></li>
+            <li><a href="#admissions" class="hover:text-gold-400 transition">› Admissions</a></li>
             <li><a href="#events" class="hover:text-gold-400 transition">› Student Life</a></li>
             <li><a href="#gallery" class="hover:text-gold-400 transition">› Facilities</a></li>
             <li><a href="#events" class="hover:text-gold-400 transition">› Notices & Events</a></li>
@@ -1756,6 +2102,17 @@
       document.getElementById('eventPrev')?.addEventListener('click', () => showEventSlide(eventIdx - 1));
       document.getElementById('eventNext')?.addEventListener('click', () => showEventSlide(eventIdx + 1));
       setInterval(() => showEventSlide(eventIdx + 1), 5000);
+
+      // Admission enquiry form -> opens email draft
+      const admissionForm = document.getElementById('admissionForm');
+      if (admissionForm) {
+        admissionForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const f = new FormData(admissionForm);
+          const body = `Parent/Guardian: ${f.get('parent')}\nStudent: ${f.get('student')}\nPhone: ${f.get('phone')}\nClass: ${f.get('class')}\nMessage: ${f.get('message') || '-'}`;
+          window.location.href = `mailto:dbemkuarmunda@gmail.com?subject=${encodeURIComponent('Admission Enquiry 2026-27')}&body=${encodeURIComponent(body)}`;
+        });
+      }
     });
   </script>
 
