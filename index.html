@@ -162,6 +162,12 @@
       background-image: none !important;
       border-top: 1px solid rgba(10, 38, 71, 0.06);
     }
+    .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .faq-item.open .faq-body { grid-template-rows: 1fr; }
+    .faq-body > div { overflow: hidden; }
+    .faq-item.open { background: linear-gradient(135deg, #fff3cf, #fde7a6); border-color: #f9b81f; }
+    .faq-item.open .chev { transform: rotate(90deg); }
+    .chev { transition: transform .3s; }
   </style>
   <noscript>
     <style>
@@ -180,7 +186,13 @@
         -webkit-backdrop-filter: blur(14px);
         border: 1px solid rgba(255, 255, 255, 0.65);
       }
-    </style>
+      .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
+    .faq-item.open .faq-body { grid-template-rows: 1fr; }
+    .faq-body > div { overflow: hidden; }
+    .faq-item.open { background: linear-gradient(135deg, #fff3cf, #fde7a6); border-color: #f9b81f; }
+    .faq-item.open .chev { transform: rotate(90deg); }
+    .chev { transition: transform .3s; }
+  </style>
   </noscript>
 </head>
 
@@ -246,10 +258,7 @@
         <div class="flex flex-col items-center gap-1.5 px-5"><i
             class="fa-solid fa-calendar-days text-3xl"></i><span>Est. 2012</span></div>
         <div class="flex flex-col items-center gap-1.5 px-5">
-          <svg class="h-8 w-8" viewBox="0 0 24 24" fill="currentColor">
-            <path
-              d="M12 1 3 4.5v6.6c0 5.4 3.8 10.4 9 11.9 5.2-1.5 9-6.5 9-11.9V4.5L12 1Zm-1.3 14.6-3.4-3.4 1.6-1.6 1.8 1.8 4.6-4.6 1.6 1.6-6.2 6.2Z" />
-          </svg>
+          <i class="fa-solid fa-school text-2xl"></i>
           <span>CISCE (ICSE)</span>
         </div>
         <div class="flex flex-col items-center gap-1.5 px-5"><i class="fa-solid fa-users text-3xl"></i><span
@@ -1025,10 +1034,7 @@
                       </svg>PDF</span>
                     <span class="flex-1 font-serif text-base font-semibold text-navy-900 sm:text-lg">Class-wise
                       Syllabus</span>
-                    <svg class="h-5 w-5 text-navy-900 transition group-hover:translate-y-0.5" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
-                    </svg>
+                    <i class="fa-solid fa-download text-navy-900 transition group-hover:translate-y-0.5"></i>
                   </a>
                 </li>
                 <li>
@@ -1042,10 +1048,7 @@
                       </svg>PDF</span>
                     <span class="flex-1 font-serif text-base font-semibold text-navy-900 sm:text-lg">Academic
                       Calendar</span>
-                    <svg class="h-5 w-5 text-navy-900 transition group-hover:translate-y-0.5" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
-                    </svg>
+                    <i class="fa-solid fa-download text-navy-900 transition group-hover:translate-y-0.5"></i>
                   </a>
                 </li>
                 <li>
@@ -1058,10 +1061,7 @@
                         <path d="M12 3v10M8 9l4 4 4-4" />
                       </svg>PDF</span>
                     <span class="flex-1 font-serif text-base font-semibold text-navy-900 sm:text-lg">Book List</span>
-                    <svg class="h-5 w-5 text-navy-900 transition group-hover:translate-y-0.5" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
-                    </svg>
+                    <i class="fa-solid fa-download text-navy-900 transition group-hover:translate-y-0.5"></i>
                   </a>
                 </li>
                 <li>
@@ -1075,10 +1075,7 @@
                       </svg>PDF</span>
                     <span class="flex-1 font-serif text-base font-semibold text-navy-900 sm:text-lg">Examination
                       Guidelines</span>
-                    <svg class="h-5 w-5 text-navy-900 transition group-hover:translate-y-0.5" viewBox="0 0 24 24"
-                      fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 4v11M7 11l5 5 5-5M5 20h14" />
-                    </svg>
+                    <i class="fa-solid fa-download text-navy-900 transition group-hover:translate-y-0.5"></i>
                   </a>
                 </li>
               </ul>
@@ -1252,6 +1249,140 @@
     </div>
   </section>
 
+  <!-- 5.5 ADMISSIONS 2026 - 27 SECTION -->
+  <section id="admissions" class="relative overflow-hidden bg-slate-100 py-16 border-t border-slate-200">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+      <div class="w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+
+        <!-- HEADER -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 px-6 md:px-10 pt-8 pb-5">
+          <i class="fa-solid fa-graduation-cap text-5xl shrink-0 text-navy-900"></i>
+          <div class="hidden sm:block w-0.5 h-20 bg-gold-400"></div>
+          <div class="flex-1">
+            <div class="flex items-center gap-4">
+              <h2 class="font-extrabold text-3xl sm:text-5xl text-navy-900 leading-tight">Admissions 2026 – 27</h2>
+              <span class="hidden md:block flex-1 h-0.5 bg-gold-400 max-w-[180px]"></span>
+            </div>
+            <p class="italic text-slate-700 mt-2 max-w-xl text-sm sm:text-base">
+              Admissions are open for Nursery to Class IX. Join our nurturing learning community for holistic education and overall development.
+            </p>
+          </div>
+        </div>
+
+        <!-- MAIN -->
+        <div class="grid lg:grid-cols-12 gap-6 px-6 md:px-10 pb-6 items-stretch">
+
+          <!-- Student image -->
+          <div class="lg:col-span-4 relative min-h-[300px]">
+            <div class="absolute inset-0 bg-gold-400 rounded-l-2xl lg:rounded-l-none lg:rounded-r-[220px] lg:-ml-10 lg:mr-0"></div>
+            <div class="absolute inset-0 lg:-ml-10 lg:mr-2 overflow-hidden rounded-2xl lg:rounded-l-none lg:rounded-r-[210px]">
+              <img src="assets/img/admissions/img-5787.jpg" alt="Smiling students in school uniform"
+                   class="w-full h-full object-cover bg-slate-300" />
+            </div>
+          </div>
+
+          <!-- Feature cards -->
+          <div class="lg:col-span-4 flex flex-col gap-3 justify-center">
+            <!-- Card 1 -->
+            <div class="flex items-center gap-4 bg-slate-50 rounded-2xl p-4 border border-slate-100">
+              <div class="w-14 h-14 rounded-xl bg-navy-900 text-white flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-book-open text-2xl text-gold-400"></i>
+              </div>
+              <span class="w-0.5 h-12 bg-gold-400"></span>
+              <div>
+                <h3 class="font-bold text-lg text-navy-900">Classes</h3>
+                <p class="text-sm text-slate-700">Nursery to Class IX</p>
+              </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="flex items-center gap-4 bg-slate-50 rounded-2xl p-4 border border-slate-100">
+              <div class="w-14 h-14 rounded-xl bg-navy-900 text-white flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-graduation-cap text-2xl text-gold-400"></i>
+              </div>
+              <span class="w-0.5 h-12 bg-gold-400"></span>
+              <div>
+                <h3 class="font-bold text-lg text-navy-900">Academic Excellence</h3>
+                <p class="text-sm text-slate-700">A holistic and value-based learning environment</p>
+              </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="flex items-center gap-4 bg-slate-50 rounded-2xl p-4 border border-slate-100">
+              <div class="w-14 h-14 rounded-xl bg-navy-900 text-white flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-users text-2xl text-gold-400"></i>
+              </div>
+              <span class="w-0.5 h-12 bg-gold-400"></span>
+              <div>
+                <h3 class="font-bold text-lg text-navy-900">All-Round Development</h3>
+                <p class="text-sm text-slate-700">Academics, Sports, Arts, Culture and Life Skills</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Apply card -->
+          <div class="lg:col-span-4 relative bg-navy-900 text-white rounded-3xl p-6 overflow-hidden flex flex-col justify-between">
+            <div class="absolute top-0 right-0 w-24 h-14 bg-gold-400 rounded-bl-[60px] opacity-90"></div>
+            <div>
+              <div class="flex items-center gap-3 relative">
+                <i class="fa-solid fa-file-signature text-3xl text-gold-400"></i>
+                <h3 class="font-bold text-2xl">Apply for Admission</h3>
+              </div>
+              <div class="w-28 h-1 rounded bg-gold-400 mt-2 mb-5"></div>
+
+              <ul class="space-y-3 text-sm md:text-base relative">
+                <li class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center shrink-0 text-xs font-bold"><i class="fa-solid fa-check"></i></span>
+                  Download the Admission Form
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center shrink-0 text-xs font-bold"><i class="fa-solid fa-check"></i></span>
+                  Fill in the Required Details
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center shrink-0 text-xs font-bold"><i class="fa-solid fa-check"></i></span>
+                  Attach the Necessary Documents
+                </li>
+                <li class="flex items-center gap-3">
+                  <span class="w-6 h-6 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center shrink-0 text-xs font-bold"><i class="fa-solid fa-check"></i></span>
+                  Submit at the School Office / Online
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <hr class="border-white/20 my-5 w-3/4" />
+              <a href="#contact"
+                 class="inline-flex items-center gap-2 bg-gold-400 text-navy-900 font-bold text-base sm:text-lg px-8 py-3 rounded-full shadow-lg hover:brightness-110 hover:-translate-y-0.5 transition">
+                Apply Now
+                <i class="fa-solid fa-arrow-right text-sm"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER BAR -->
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center px-6 md:px-10 py-5 border-t border-slate-100">
+          <div class="flex items-center gap-3 lg:border-r-2 lg:border-gold-400/70 lg:pr-4">
+            <i class="fa-regular fa-calendar-days text-3xl text-navy-900"></i>
+            <div><p class="font-bold text-navy-900">Session</p><p class="text-sm text-slate-700">2026 – 27</p></div>
+          </div>
+          <div class="flex items-center gap-3 lg:border-r-2 lg:border-gold-400/70 lg:pr-4">
+            <i class="fa-regular fa-file-lines text-3xl text-navy-900"></i>
+            <div><p class="font-bold text-navy-900">Application Open</p><p class="text-sm text-slate-700">Now</p></div>
+          </div>
+          <div class="flex items-center gap-3 lg:border-r-2 lg:border-gold-400/70 lg:pr-4">
+            <i class="fa-solid fa-user-graduate text-3xl text-navy-900"></i>
+            <div><p class="font-bold text-navy-900">Eligibility</p><p class="text-sm text-slate-700">Nursery to Class IX</p></div>
+          </div>
+          <a href="#academics"
+             class="inline-flex items-center justify-center gap-2 border-2 border-navy-900 text-navy-900 rounded-full px-6 py-3 font-bold hover:bg-navy-900 hover:text-white transition">
+            <i class="fa-solid fa-download"></i>
+            Download Prospectus
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 6. SCHOOL EVENTS & LATEST NOTICE BOARD -->
   <section id="events"
     class="relative overflow-hidden bg-gradient-to-b from-white to-[#fbf8f2] py-16 pb-28 lg:py-20 lg:pb-32 border-t border-slate-100">
@@ -1295,17 +1426,11 @@
               class="relative flex flex-col items-start justify-center p-6 text-white md:col-span-6 md:border-l-4 md:border-gold-400 md:pl-8">
               <span
                 class="inline-flex items-center gap-2 rounded-md bg-gold-400 px-4 py-1.5 text-sm font-semibold text-navy-900">
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2l3 7 7 .6-5.3 4.6 1.6 7.3L12 17.8 5.7 21.5l1.6-7.3L2 9.6 9 9z" />
-                </svg>
+                <i class="fa-solid fa-star text-xs"></i>
                 Featured Event
               </span>
               <p id="eventSlideDate" class="mt-4 flex items-center gap-2 text-base">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round">
-                  <rect x="3" y="5" width="18" height="16" rx="2" />
-                  <path d="M8 3v4M16 3v4M3 10h18" />
-                </svg>
+                <i class="fa-regular fa-calendar-days"></i>
                 28 Nov 2026
               </p>
               <h3 id="eventSlideTitle" class="mt-1 font-serif text-3xl font-bold leading-tight sm:text-4xl">Annual
@@ -1343,11 +1468,7 @@
                 class="h-28 w-full bg-slate-200 object-cover" />
               <div class="flex flex-1 flex-col justify-between p-3">
                 <p class="flex items-center gap-2 text-xs text-slate-700 sm:text-sm">
-                  <svg class="h-4 w-4 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.8" stroke-linecap="round">
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M8 3v4M16 3v4M3 10h18" />
-                  </svg>
+                  <i class="fa-regular fa-calendar-days text-navy-900"></i>
                   14 Nov 2026
                 </p>
                 <div class="mt-1 flex items-center justify-between gap-2">
@@ -1366,11 +1487,7 @@
                 class="h-28 w-full bg-slate-200 object-cover" />
               <div class="flex flex-1 flex-col justify-between p-3">
                 <p class="flex items-center gap-2 text-xs text-slate-700 sm:text-sm">
-                  <svg class="h-4 w-4 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.8" stroke-linecap="round">
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M8 3v4M16 3v4M3 10h18" />
-                  </svg>
+                  <i class="fa-regular fa-calendar-days text-navy-900"></i>
                   22 Oct 2026
                 </p>
                 <div class="mt-1 flex items-center justify-between gap-2">
@@ -1389,11 +1506,7 @@
                 class="h-28 w-full bg-slate-200 object-cover" />
               <div class="flex flex-1 flex-col justify-between p-3">
                 <p class="flex items-center gap-2 text-xs text-slate-700 sm:text-sm">
-                  <svg class="h-4 w-4 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="1.8" stroke-linecap="round">
-                    <rect x="3" y="5" width="18" height="16" rx="2" />
-                    <path d="M8 3v4M16 3v4M3 10h18" />
-                  </svg>
+                  <i class="fa-regular fa-calendar-days text-navy-900"></i>
                   05 Nov 2026
                 </p>
                 <div class="mt-1 flex items-center justify-between gap-2">
@@ -1647,167 +1760,156 @@
     </div>
   </section>
 
-  <!-- 7.5 WHAT OUR STUDENTS SAY -->
-  <section id="testimonials"
-    class="relative overflow-hidden bg-gradient-to-b from-white to-cream py-16 border-t border-slate-100">
-    <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <div
-          class="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase mb-2">
-          <span class="h-[1px] w-12 bg-gold-500"></span>
-          <span>STUDENT VOICES</span>
-          <span class="h-[1px] w-12 bg-gold-500"></span>
+  <!-- 7.6 FREQUENTLY ASKED QUESTIONS & ADMISSION INQUIRY -->
+  <section id="faq" class="relative overflow-hidden bg-slate-100 py-16 border-t border-slate-200">
+    <div class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+      <div class="w-full bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-200">
+
+        <!-- HEADER -->
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4 px-6 md:px-10 pt-8 pb-5">
+          <i class="fa-regular fa-comments text-5xl shrink-0 text-navy-900"></i>
+          <div class="hidden sm:block w-0.5 h-16 bg-gold-400"></div>
+          <div class="flex-1">
+            <div class="flex items-center gap-4">
+              <h2 class="font-extrabold text-3xl sm:text-5xl text-navy-900 leading-tight">Admissions – Frequently Asked Questions</h2>
+              <span class="hidden lg:block flex-1 h-0.5 bg-gold-400 max-w-[120px]"></span>
+            </div>
+            <p class="italic text-slate-700 mt-1 text-sm sm:text-base">Find quick answers to common queries about our admission process, eligibility and requirements.</p>
+          </div>
         </div>
-        <h2 class="text-3xl font-extrabold text-navy-900 sm:text-5xl mb-2">
-          <i class="fa-solid fa-quote-left text-gold-500 mr-2"></i>What Our Students Say
-        </h2>
-        <p class="italic text-slate-600 text-sm sm:text-base">
-          Hear directly from our students about their learning journey at Don Bosco, Kuarmunda.
-        </p>
-      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article class="rounded-2xl p-6 shadow-card hover-lift flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-1 text-gold-500 text-sm mb-3">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
-              "The teachers at Don Bosco always encourage us to ask questions and think beyond textbooks. Our science
-              labs and library have helped me build real confidence."
-            </p>
-          </div>
-          <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
-            <div
-              class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-sm shrink-0">
-              A
-            </div>
-            <div>
-              <h4 class="font-bold text-navy-900 text-sm">Ananya Ekka</h4>
-              <p class="text-xs text-slate-500">Class X – ICSE</p>
-            </div>
-          </div>
-        </article>
+        <div class="grid lg:grid-cols-2 gap-6 px-6 md:px-10 pb-8">
 
-        <article class="rounded-2xl p-6 shadow-card hover-lift flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-1 text-gold-500 text-sm mb-3">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          <!-- FAQ CARD -->
+          <div class="rounded-3xl bg-white shadow-lg border border-slate-100 overflow-hidden">
+            <div class="relative bg-navy-900 text-white px-6 py-5 flex items-center gap-4 overflow-hidden">
+              <i class="fa-regular fa-circle-question text-3xl shrink-0 text-gold-400"></i>
+              <span class="w-0.5 h-8 bg-gold-400"></span>
+              <h3 class="font-bold text-2xl">Frequently Asked Questions</h3>
+              <div class="absolute top-0 right-0 w-20 h-full bg-gold-400/90 [clip-path:polygon(60%_0,100%_0,100%_100%,0_100%)] opacity-90"></div>
             </div>
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
-              "From Annual Sports Day to cultural programmes, every student gets a chance to shine. I have learned
-              teamwork, discipline, and kindness here."
-            </p>
-          </div>
-          <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
-            <div
-              class="w-10 h-10 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center font-bold text-sm shrink-0">
-              R
-            </div>
-            <div>
-              <h4 class="font-bold text-navy-900 text-sm">Rohan Toppo</h4>
-              <p class="text-xs text-slate-500">Class IX – ICSE</p>
-            </div>
-          </div>
-        </article>
 
-        <article class="rounded-2xl p-6 shadow-card hover-lift flex flex-col justify-between">
-          <div>
-            <div class="flex items-center gap-1 text-gold-500 text-sm mb-3">
-              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
-                class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
-            </div>
-            <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-5">
-              "Don Bosco feels like a second home. Our Principal and teachers care about our studies as well as our
-              values and character."
-            </p>
-          </div>
-          <div class="flex items-center gap-3 pt-4 border-t border-slate-200/70">
-            <div
-              class="w-10 h-10 rounded-full bg-navy-900 text-gold-400 flex items-center justify-center font-bold text-sm shrink-0">
-              S
-            </div>
-            <div>
-              <h4 class="font-bold text-navy-900 text-sm">Sneha Lakra</h4>
-              <p class="text-xs text-slate-500">Class VIII – ICSE</p>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+            <div class="p-4 space-y-3" id="faqList">
 
-  <!-- 7.6 FREQUENTLY ASKED QUESTIONS -->
-  <section id="faq" class="relative overflow-hidden bg-cream py-16 border-t border-slate-100">
-    <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <div
-          class="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase mb-2">
-          <span class="h-[1px] w-12 bg-gold-500"></span>
-          <span>HAVE QUESTIONS?</span>
-          <span class="h-[1px] w-12 bg-gold-500"></span>
+              <div class="faq-item open rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <button type="button" class="w-full flex items-center gap-3 px-3 py-3 text-left">
+                  <span class="w-8 h-8 rounded-lg bg-gold-400 text-navy-900 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-plus text-sm"></i>
+                  </span>
+                  <span class="flex-1 font-bold text-base sm:text-lg text-navy-900">What is the admission process?</span>
+                  <i class="chev fa-solid fa-chevron-right text-sm text-navy-900"></i>
+                </button>
+                <div class="faq-body"><div><p class="px-4 pb-4 text-sm text-slate-800 leading-relaxed">The admission process includes enquiry, submission of the application form, document verification, interaction (if applicable) and confirmation of admission after fee payment.</p></div></div>
+              </div>
+
+              <div class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <button type="button" class="w-full flex items-center gap-3 px-3 py-3 text-left">
+                  <span class="w-8 h-8 rounded-lg bg-gold-400 text-navy-900 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-plus text-sm"></i>
+                  </span>
+                  <span class="flex-1 font-bold text-base sm:text-lg text-navy-900">Which classes are open for admission?</span>
+                  <i class="chev fa-solid fa-chevron-right text-sm text-navy-900"></i>
+                </button>
+                <div class="faq-body"><div><p class="px-4 pb-4 text-sm text-slate-800 leading-relaxed">Admissions are open for Nursery to Class IX for the 2026 – 27 session.</p></div></div>
+              </div>
+
+              <div class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <button type="button" class="w-full flex items-center gap-3 px-3 py-3 text-left">
+                  <span class="w-8 h-8 rounded-lg bg-gold-400 text-navy-900 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-plus text-sm"></i>
+                  </span>
+                  <span class="flex-1 font-bold text-base sm:text-lg text-navy-900">What documents are required?</span>
+                  <i class="chev fa-solid fa-chevron-right text-sm text-navy-900"></i>
+                </button>
+                <div class="faq-body"><div><p class="px-4 pb-4 text-sm text-slate-800 leading-relaxed">Birth certificate, previous class marksheet / transfer certificate (if applicable), passport-size photographs, address proof and parent ID proof.</p></div></div>
+              </div>
+
+              <div class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <button type="button" class="w-full flex items-center gap-3 px-3 py-3 text-left">
+                  <span class="w-8 h-8 rounded-lg bg-gold-400 text-navy-900 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-plus text-sm"></i>
+                  </span>
+                  <span class="flex-1 font-bold text-base sm:text-lg text-navy-900">Is there an entrance test or interaction?</span>
+                  <i class="chev fa-solid fa-chevron-right text-sm text-navy-900"></i>
+                </button>
+                <div class="faq-body"><div><p class="px-4 pb-4 text-sm text-slate-800 leading-relaxed">Younger classes have a brief informal interaction. Higher classes may have a simple assessment. Our office will share the schedule.</p></div></div>
+              </div>
+
+              <div class="faq-item rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <button type="button" class="w-full flex items-center gap-3 px-3 py-3 text-left">
+                  <span class="w-8 h-8 rounded-lg bg-gold-400 text-navy-900 flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-plus text-sm"></i>
+                  </span>
+                  <span class="flex-1 font-bold text-base sm:text-lg text-navy-900">How can I get the admission form?</span>
+                  <i class="chev fa-solid fa-chevron-right text-sm text-navy-900"></i>
+                </button>
+                <div class="faq-body"><div><p class="px-4 pb-4 text-sm text-slate-800 leading-relaxed">Download it from our website or collect it from the school office during working hours.</p></div></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- INQUIRY CARD -->
+          <div class="rounded-3xl bg-white shadow-lg border border-slate-100 overflow-hidden">
+            <div class="relative bg-navy-900 text-white px-6 py-5 overflow-hidden min-h-[130px]">
+              <div class="absolute right-0 top-0 w-2/5 h-full bg-gradient-to-l from-emerald-800/60 to-transparent"></div>
+              <div class="absolute right-5 top-4 text-5xl text-gold-400/25 select-none"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="relative flex items-center gap-4">
+                <i class="fa-solid fa-file-signature text-3xl shrink-0 text-gold-400"></i>
+                <span class="w-0.5 h-8 bg-gold-400"></span>
+                <h3 class="font-bold text-2xl">Admission Inquiry</h3>
+              </div>
+              <p class="relative italic text-sm mt-3 max-w-xs text-white/90">Have a question about admissions? Fill in the form below and our admissions team will get back to you shortly.</p>
+            </div>
+
+            <form id="inquiryForm" class="p-5 space-y-3" novalidate>
+              <div class="grid sm:grid-cols-2 gap-3">
+                <label class="relative block">
+                  <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-navy-900 text-sm pointer-events-none"></i>
+                  <input class="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-3 py-3 text-sm text-navy-900 placeholder-slate-500 focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-gold-400/60" name="parent" placeholder="Parent / Guardian Name *" required />
+                </label>
+                <label class="relative block">
+                  <i class="fa-solid fa-user-graduate absolute left-3.5 top-1/2 -translate-y-1/2 text-navy-900 text-sm pointer-events-none"></i>
+                  <input class="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-3 py-3 text-sm text-navy-900 placeholder-slate-500 focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-gold-400/60" name="student" placeholder="Student Name *" required />
+                </label>
+                <label class="relative block">
+                  <i class="fa-solid fa-phone absolute left-3.5 top-1/2 -translate-y-1/2 text-navy-900 text-sm pointer-events-none"></i>
+                  <input class="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-3 py-3 text-sm text-navy-900 placeholder-slate-500 focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-gold-400/60" type="tel" name="phone" placeholder="Phone Number *" required pattern="[0-9+\-\s]{8,15}" />
+                </label>
+                <label class="relative block">
+                  <i class="fa-solid fa-envelope absolute left-3.5 top-1/2 -translate-y-1/2 text-navy-900 text-sm pointer-events-none"></i>
+                  <input class="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-3 py-3 text-sm text-navy-900 placeholder-slate-500 focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-gold-400/60" type="email" name="email" placeholder="Email Address *" required />
+                </label>
+              </div>
+
+              <label class="relative block">
+                <i class="fa-solid fa-graduation-cap absolute left-3.5 top-1/2 -translate-y-1/2 text-navy-900 text-sm pointer-events-none"></i>
+                <select class="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-8 py-3 text-sm text-navy-900 appearance-none focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-gold-400/60" name="class" required>
+                  <option value="">Applying for Class *</option>
+                  <option>Nursery</option><option>LKG</option><option>UKG</option>
+                  <option>Class I</option><option>Class II</option><option>Class III</option>
+                  <option>Class IV</option><option>Class V</option><option>Class VI</option>
+                  <option>Class VII</option><option>Class VIII</option><option>Class IX</option>
+                </select>
+                <i class="fa-solid fa-chevron-down absolute right-4 top-1/2 -translate-y-1/2 text-navy-900 text-xs pointer-events-none"></i>
+              </label>
+
+              <label class="relative block">
+                <i class="fa-solid fa-comment-dots absolute left-3.5 top-4 text-navy-900 text-sm pointer-events-none"></i>
+                <textarea class="w-full bg-white border border-slate-300 rounded-xl pl-10 pr-3 py-3 text-sm text-navy-900 placeholder-slate-500 resize-none focus:outline-none focus:border-navy-900 focus:ring-2 focus:ring-gold-400/60" rows="4" name="message" placeholder="Your Query / Message *" required></textarea>
+              </label>
+
+              <div class="flex justify-center pt-2">
+                <button type="submit"
+                  class="inline-flex items-center gap-3 bg-navy-900 text-white font-bold text-base sm:text-lg px-12 py-3 rounded-full ring-2 ring-gold-400 ring-offset-2 shadow-lg hover:brightness-125 hover:-translate-y-0.5 transition">
+                  Submit Inquiry
+                  <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+              </div>
+              <p id="inquiryMsg" class="text-center text-sm font-semibold hidden"></p>
+            </form>
+          </div>
         </div>
-        <h2 class="text-3xl font-extrabold text-navy-900 sm:text-5xl mb-2">
-          <i class="fa-regular fa-circle-question text-gold-500 mr-2"></i>Frequently Asked Questions
-        </h2>
-        <p class="italic text-slate-600 text-sm sm:text-base">
-          Quick answers for parents and students regarding admissions, academics, and campus life.
-        </p>
-      </div>
-
-      <div class="max-w-4xl mx-auto space-y-4">
-        <details class="group rounded-xl shadow-card p-5 open:ring-2 open:ring-gold-400 transition" open>
-          <summary
-            class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy-900 text-base sm:text-lg">
-            <span>Which board is Don Bosco English Medium School, Kuarmunda affiliated with?</span>
-            <i
-              class="fa-solid fa-chevron-down text-gold-600 transition-transform duration-200 group-open:rotate-180"></i>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-            The school is affiliated with the Council for the Indian School Certificate Examinations (CISCE), New Delhi,
-            offering classes from Nursery to Class X (ICSE).
-          </p>
-        </details>
-
-        <details class="group rounded-xl shadow-card p-5 open:ring-2 open:ring-gold-400 transition">
-          <summary
-            class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy-900 text-base sm:text-lg">
-            <span>What are the school timings?</span>
-            <i
-              class="fa-solid fa-chevron-down text-gold-600 transition-transform duration-200 group-open:rotate-180"></i>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-            Monday to Friday: 8:00 AM – 2:30 PM. Saturday: 8:00 AM – 12:00 PM.
-          </p>
-        </details>
-
-        <details class="group rounded-xl shadow-card p-5 open:ring-2 open:ring-gold-400 transition">
-          <summary
-            class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy-900 text-base sm:text-lg">
-            <span>How can parents apply for admission for Session 2026 – 27?</span>
-            <i
-              class="fa-solid fa-chevron-down text-gold-600 transition-transform duration-200 group-open:rotate-180"></i>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-            Parents can visit the school office at P.O. Kuarmunda, Sundargarh, Odisha – 770039, or contact us at
-            +91-7061437802 / dbemkuarmunda@gmail.com for admission forms and interaction schedules.
-          </p>
-        </details>
-
-        <details class="group rounded-xl shadow-card p-5 open:ring-2 open:ring-gold-400 transition">
-          <summary
-            class="flex cursor-pointer list-none items-center justify-between gap-4 font-bold text-navy-900 text-base sm:text-lg">
-            <span>What facilities and co-curricular activities are available?</span>
-            <i
-              class="fa-solid fa-chevron-down text-gold-600 transition-transform duration-200 group-open:rotate-180"></i>
-          </summary>
-          <p class="mt-3 text-sm text-slate-600 leading-relaxed">
-            We offer well-equipped Science and Computer Labs, a Library, Smart Classrooms, spacious sports grounds, and
-            regular cultural, literary, and social-service activities.
-          </p>
-        </details>
       </div>
     </div>
   </section>
@@ -2034,13 +2136,41 @@
         if (eventTitle) eventTitle.textContent = item.title;
         if (eventDesc) eventDesc.textContent = item.desc;
         if (eventDate) {
-          eventDate.innerHTML = `<svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> ${item.date}`;
+          eventDate.innerHTML = `<i class="fa-regular fa-calendar-days"></i> ${item.date}`;
         }
       }
 
       document.getElementById('eventPrev')?.addEventListener('click', () => showEventSlide(eventIdx - 1));
       document.getElementById('eventNext')?.addEventListener('click', () => showEventSlide(eventIdx + 1));
       setInterval(() => showEventSlide(eventIdx + 1), 5000);
+
+      // FAQ Accordion (one open at a time)
+      document.querySelectorAll('.faq-item > button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const wasOpen = item.classList.contains('open');
+          document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+
+      // Admission Inquiry Form
+      const inquiryForm = document.getElementById('inquiryForm');
+      const inquiryMsg = document.getElementById('inquiryMsg');
+      if (inquiryForm && inquiryMsg) {
+        inquiryForm.addEventListener('submit', e => {
+          e.preventDefault();
+          inquiryMsg.classList.remove('hidden');
+          if (!inquiryForm.checkValidity()) {
+            inquiryMsg.textContent = 'Please fill all required fields correctly.';
+            inquiryMsg.className = 'text-center text-sm font-semibold text-red-600';
+            return;
+          }
+          inquiryMsg.textContent = 'Thank you! Our admissions team will contact you shortly.';
+          inquiryMsg.className = 'text-center text-sm font-semibold text-green-700';
+          inquiryForm.reset();
+        });
+      }
 
       // Admission enquiry form -> opens email draft
       const admissionForm = document.getElementById('admissionForm');
