@@ -545,7 +545,7 @@
           </p>
         </div>
         <div class="relative min-h-[14rem] overflow-hidden rounded-2xl lg:col-span-6">
-          <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80"
+          <img src="assets/img/campus/school-building.jpg"
             alt="School campus" class="absolute inset-0 h-full w-full object-cover opacity-70"
             style="mask-image:linear-gradient(to right,transparent,black 40%)" />
           <div
@@ -580,7 +580,7 @@
             </a>
           </div>
           <div class="relative h-64 md:col-span-6 md:h-auto md:min-h-[18rem]">
-            <img src="assets/img/campus/campus.jpg" alt="Don Bosco School Campus"
+            <img src="assets/img/campus/campus-building.jpg" alt="Don Bosco English Medium School, Kuarmunda"
               class="absolute inset-0 w-full h-full object-cover" />
             <div class="hidden md:block absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-slate-50 to-transparent">
             </div>
@@ -681,7 +681,7 @@
     class="relative overflow-hidden bg-gradient-to-b from-white to-cream py-10 lg:py-12 border-b border-slate-100">
     <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
       <!-- Heading -->
-      <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="text-center max-w-4xl mx-auto mb-12">
         <div
           class="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase mb-2">
           <span class="h-[1px] w-12 bg-gold-500"></span>
@@ -1574,13 +1574,13 @@
   <!-- 6.5 CAMPUS INFRASTRUCTURE & FACILITIES -->
   <section id="facilities" class="relative overflow-hidden bg-gradient-to-b from-white to-cream py-10 lg:py-12 border-t border-slate-100">
     <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
-      <div class="text-center max-w-2xl mx-auto mb-10">
+      <div class="text-center max-w-4xl mx-auto mb-10">
         <div class="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase mb-2">
           <span class="h-[1px] w-12 bg-gold-500"></span>
           <span>CAMPUS INFRASTRUCTURE</span>
           <span class="h-[1px] w-12 bg-gold-500"></span>
         </div>
-        <h2 class="text-3xl font-extrabold text-navy-900 sm:text-5xl mb-2">
+        <h2 class="text-3xl font-extrabold text-navy-900 sm:text-5xl sm:whitespace-nowrap mb-2">
           <i class="fa-solid fa-building-columns text-gold-500 mr-2"></i>School Facilities &amp; Everyday Care
         </h2>
         <p class="italic text-slate-600 text-sm sm:text-base">
@@ -2080,7 +2080,7 @@
 
     <div class="relative w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
       <!-- Heading -->
-      <div class="text-center max-w-2xl mx-auto mb-10 g-reveal">
+      <div class="text-center max-w-4xl mx-auto mb-10 g-reveal">
         <div
           class="flex items-center justify-center gap-3 text-xs font-bold tracking-[0.25em] text-navy-900 uppercase mb-3">
           <span class="h-[1px] w-14 bg-gold-500"></span>
@@ -2745,7 +2745,6 @@
   </style>
 
   <footer id="footer" class="relative bg-navy-950 text-white overflow-hidden">
-    <div class="f-topline"></div>
 
     <!-- Decor -->
     <div class="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full border-[26px] border-gold-400/5"
@@ -2876,6 +2875,56 @@
     })();
   </script>
   <!-- ============ END FOOTER ============ -->
+
+  <!-- FLOATING BOTTOM-RIGHT CONTROLS: TAP TO TOP & CHATBOT -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <!-- Chatbot Popup -->
+    <div id="chatbotBox" class="hidden w-80 sm:w-96 rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-navy-900 text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center font-bold text-sm">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm leading-tight">Don Bosco Assistant</h4>
+            <p class="text-[11px] text-gold-400">Online • Ask about admissions &amp; school</p>
+          </div>
+        </div>
+        <button id="chatbotClose" aria-label="Close chat" class="text-slate-300 hover:text-white text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="chatMessages" class="p-4 h-60 overflow-y-auto space-y-3 bg-slate-50 text-xs sm:text-sm">
+        <div class="bg-white border border-slate-200 rounded-xl rounded-tl-none p-3 text-navy-900 shadow-sm">
+          Hello! Welcome to <strong>Don Bosco English Medium School, Kuarmunda</strong>. How can I help you today?
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" class="chat-quick px-2.5 py-1 rounded-full bg-gold-100 text-navy-900 text-xs font-semibold hover:bg-gold-400 transition">Admissions 2026–27</button>
+          <button type="button" class="chat-quick px-2.5 py-1 rounded-full bg-gold-100 text-navy-900 text-xs font-semibold hover:bg-gold-400 transition">School Timings</button>
+          <button type="button" class="chat-quick px-2.5 py-1 rounded-full bg-gold-100 text-navy-900 text-xs font-semibold hover:bg-gold-400 transition">Contact &amp; Location</button>
+        </div>
+      </div>
+      <form id="chatForm" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+        <input id="chatInput" type="text" placeholder="Type your question..." class="flex-1 text-xs sm:text-sm px-3 py-2 rounded-lg border border-slate-300 focus:outline-none focus:border-navy-900" required />
+        <button type="submit" aria-label="Send" class="w-9 h-9 rounded-lg bg-navy-900 text-gold-400 hover:bg-navy-800 flex items-center justify-center shrink-0 transition">
+          <i class="fa-solid fa-paper-plane text-xs"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Tap to Top Button -->
+    <button id="backToTop" aria-label="Back to top"
+      class="hidden w-11 h-11 rounded-full bg-gold-400 hover:bg-gold-500 text-navy-900 shadow-lg flex items-center justify-center transition hover:-translate-y-0.5">
+      <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- Chatbot Toggle Button -->
+    <button id="chatbotToggle" aria-label="Open School Chatbot"
+      class="px-4 py-3 rounded-full bg-navy-900 hover:bg-navy-800 text-gold-400 shadow-xl ring-2 ring-gold-400 flex items-center gap-2 font-semibold text-sm transition hover:-translate-y-0.5">
+      <i class="fa-solid fa-comments text-lg"></i>
+      <span class="hidden sm:inline text-white">Chat</span>
+    </button>
+  </div>
 
   <!-- Scroll Reveal Animation Script -->
   <script>
@@ -3030,6 +3079,65 @@
     });
   </script>
 
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const backToTop = document.getElementById('backToTop');
+      if (backToTop) {
+        window.addEventListener('scroll', () => {
+          backToTop.classList.toggle('hidden', window.scrollY < 300);
+        });
+        backToTop.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      const chatbotToggle = document.getElementById('chatbotToggle');
+      const chatbotBox = document.getElementById('chatbotBox');
+      const chatbotClose = document.getElementById('chatbotClose');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const chatMessages = document.getElementById('chatMessages');
+
+      function addChatMessage(text, isUser) {
+        if (!chatMessages) return;
+        const div = document.createElement('div');
+        div.className = isUser
+          ? 'ml-auto max-w-[85%] bg-navy-900 text-white rounded-xl rounded-tr-none p-2.5 shadow-sm'
+          : 'max-w-[85%] bg-white border border-slate-200 rounded-xl rounded-tl-none p-2.5 text-navy-900 shadow-sm';
+        div.textContent = text;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
+      function getBotReply(q) {
+        const t = q.toLowerCase();
+        if (t.includes('admission')) return 'Admissions for Session 2026–27 are open for Nursery to Class IX. You can apply online in the Admissions section or visit the school office.';
+        if (t.includes('timing') || t.includes('hour')) return 'School Hours: Monday–Friday 8:00 AM – 2:30 PM, Saturday 8:00 AM – 12:00 PM.';
+        if (t.includes('contact') || t.includes('location') || t.includes('address')) return 'P.O. Kuarmunda, P.S. Birmitrapur, Sundargarh, Odisha – 770039. Phone: +91-7061437802 | Email: dbemkuarmunda@gmail.com';
+        return 'Thank you for your message! For detailed assistance, please call +91-7061437802 or email dbemkuarmunda@gmail.com.';
+      }
+
+      chatbotToggle?.addEventListener('click', () => chatbotBox?.classList.toggle('hidden'));
+      chatbotClose?.addEventListener('click', () => chatbotBox?.classList.add('hidden'));
+
+      document.querySelectorAll('.chat-quick').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const q = btn.textContent.trim();
+          addChatMessage(q, true);
+          setTimeout(() => addChatMessage(getBotReply(q), false), 300);
+        });
+      });
+
+      chatForm?.addEventListener('submit', e => {
+        e.preventDefault();
+        const q = chatInput.value.trim();
+        if (!q) return;
+        addChatMessage(q, true);
+        chatInput.value = '';
+        setTimeout(() => addChatMessage(getBotReply(q), false), 350);
+      });
+    });
+  </script>
 </body>
 
 </html>
