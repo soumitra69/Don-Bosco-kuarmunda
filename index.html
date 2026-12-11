@@ -58,7 +58,7 @@
       font-family: "Poppins", sans-serif;
       background-color: #FAF9F6;
       color: #0A2647;
-      overflow-x: hidden;
+      overflow-x: hidden; max-width: 100vw;
     }
 
     h1,
@@ -241,59 +241,58 @@
 <body class="antialiased">
 
   <!-- 1. TOP UTILITY BAR -->
-  <div class="border-b border-navy-800 bg-navy-900 font-serif text-[13px] text-white sm:text-sm">
+  <div class="border-b border-navy-800 bg-navy-900 font-serif text-[10px] text-white sm:text-sm">
     <div
-      class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-2.5">
-      <div class="flex flex-wrap items-center gap-y-1">
+      class="w-full max-w-[1440px] mx-auto px-3 sm:px-8 lg:px-12 xl:px-16 flex flex-nowrap items-center justify-between gap-2 py-2">
+      <div class="flex flex-nowrap items-center min-w-0">
         <span class="hidden items-center gap-2.5 pr-6 lg:inline-flex lg:border-r lg:border-white/30">
           <i class="fa-solid fa-location-dot text-lg"></i>
           P.O. Kuarmunda, P.S. Birmitrapur, Sundargarh, Odisha – 770039
         </span>
         <a href="mailto:dbemkuarmunda@gmail.com"
-          class="inline-flex items-center gap-2.5 border-r border-white/30 pr-4 transition hover:text-gold-400 lg:px-6">
-          <i class="fa-solid fa-envelope text-lg"></i> dbemkuarmunda@gmail.com
+          class="inline-flex items-center gap-1 sm:gap-2.5 border-r border-white/30 pr-2 sm:pr-4 transition hover:text-gold-400 lg:px-6 truncate">
+          <i class="fa-solid fa-envelope text-xs sm:text-lg shrink-0"></i> <span class="truncate">dbemkuarmunda@gmail.com</span>
         </a>
         <a href="tel:+917061437802"
-          class="inline-flex items-center gap-2.5 pl-4 transition hover:text-gold-400 lg:pl-6">
-          <i class="fa-solid fa-phone text-lg"></i> +91-7061437802
+          class="inline-flex items-center gap-1 sm:gap-2.5 pl-2 sm:pl-4 transition hover:text-gold-400 lg:pl-6 whitespace-nowrap shrink-0">
+          <i class="fa-solid fa-phone text-xs sm:text-lg shrink-0"></i> +91-7061437802
         </a>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
         <a href="#" aria-label="Facebook"
-          class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-navy-900 transition hover:bg-gold-400"><i
+          class="flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white text-navy-900 text-[10px] sm:text-sm transition hover:bg-gold-400"><i
             class="fa-brands fa-facebook-f"></i></a>
         <a href="https://www.youtube.com/results?search_query=Don+Bosco+English+Medium+School+Kuarmunda" target="_blank"
           rel="noopener noreferrer" aria-label="YouTube"
-          class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-navy-900 transition hover:bg-gold-400"><i
+          class="flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white text-navy-900 text-[10px] sm:text-sm transition hover:bg-gold-400"><i
             class="fa-brands fa-youtube"></i></a>
         <a href="#" aria-label="Instagram"
-          class="flex h-8 w-8 items-center justify-center rounded-full bg-white text-navy-900 transition hover:bg-gold-400"><i
+          class="flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-white text-navy-900 text-[10px] sm:text-sm transition hover:bg-gold-400"><i
             class="fa-brands fa-instagram"></i></a>
       </div>
     </div>
   </div>
-
-  <!-- 2. SCHOOL HEADER / BRANDING BAR -->
+<!-- 2. SCHOOL HEADER / BRANDING BAR -->
   <header class="border-b border-slate-200 bg-white">
-    <div
-      class="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16 flex flex-col items-center gap-2 py-1.5 md:flex-row md:gap-4">
+        <div
+      class="w-full max-w-[1440px] mx-auto px-3 sm:px-8 lg:px-12 xl:px-16 flex flex-row items-center gap-3 py-2 md:gap-4">
       <div class="shrink-0">
         <img src="assets/img/brand/logo.jpg" alt="Don Bosco English Medium School Crest"
           class="h-14 w-14 sm:h-16 sm:w-16 object-contain" />
       </div>
-      <span class="hidden h-20 w-0.5 shrink-0 bg-navy-900 md:block"></span>
+      <span class="h-14 md:h-20 w-0.5 shrink-0 bg-navy-900"></span>
 
-      <div class="min-w-0 flex-1 text-center">
+      <div class="min-w-0 flex-1 text-left md:text-center">
         <h1
-          class="font-serif text-[clamp(12px,2.5vw,36px)] font-extrabold leading-tight tracking-tight text-navy-900 whitespace-nowrap">
+          class="font-serif text-[clamp(11px,3vw,36px)] font-extrabold leading-tight tracking-tight text-navy-900 whitespace-nowrap">
           DON BOSCO ENGLISH MEDIUM SCHOOL
         </h1>
-        <div class="my-1.5 flex items-center justify-center gap-4">
-          <span class="h-px w-10 bg-navy-900 sm:w-28"></span>
-          <span class="text-sm font-bold tracking-[0.45em] text-navy-900 sm:text-xl">KUARMUNDA</span>
-          <span class="h-px w-10 bg-navy-900 sm:w-28"></span>
+        <div class="my-1 flex items-center justify-start md:justify-center gap-2 sm:gap-4">
+          <span class="h-px w-6 bg-navy-900 sm:w-28"></span>
+          <span class="text-xs font-bold tracking-[0.3em] sm:tracking-[0.45em] text-navy-900 sm:text-xl">KUARMUNDA</span>
+          <span class="h-px w-6 bg-navy-900 sm:w-28"></span>
         </div>
-        <p class="font-serif text-base italic text-navy-900 sm:text-xl">A Salesian Institution of Don Bosco</p>
+        <p class="font-serif text-xs italic text-navy-900 sm:text-xl">A Salesian Institution of Don Bosco</p>
       </div>
 
       <span class="hidden h-20 w-0.5 shrink-0 bg-navy-900 lg:block"></span>
