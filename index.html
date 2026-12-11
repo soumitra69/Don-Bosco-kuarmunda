@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
 <head>
@@ -845,23 +845,28 @@
               class="relative h-full w-full rounded-[2rem] border-4 border-white object-cover object-top shadow-lg bg-slate-200" />
           </div>
         </div>
-        <div class="flex-1 space-y-3 pt-1">
+                <div class="flex-1 space-y-3 pt-1">
           <div class="flex items-center gap-2">
             <i class="fa-solid fa-cross text-xl text-gold-500"></i>
-            <span
-              class="rounded-md bg-navy-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-gold-400 sm:text-sm">Our
-              Founder — St. John Bosco (1815 – 1888)</span>
+            <span class="rounded-md bg-navy-900 px-4 py-1.5 text-xs font-semibold uppercase tracking-wide text-gold-400 sm:text-sm">Our Founder  St. John Bosco (1815  1888)</span>
           </div>
-          <blockquote
-            class="text-lg sm:text-xl font-semibold italic text-navy-900 leading-relaxed border-l-4 border-gold-400 pl-4">
-            “Education is a matter of the heart, and God alone is its master.”
+          <blockquote class="text-lg sm:text-xl font-semibold italic text-navy-900 leading-relaxed border-l-4 border-gold-400 pl-4">
+            Education is a matter of the heart, and God alone is its master.
           </blockquote>
           <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
-            St. John Bosco, affectionately known as Don Bosco, dedicated his life to the education and holistic
-            formation of young people. His <strong>Preventive System</strong>—rooted in <em>Reason, Religion, and
-              Kindness</em>—continues to inspire Don Bosco English Medium School, Kuarmunda to nurture confident,
-            compassionate, and responsible citizens.
+            Born on August 16, 1815, in Becchi near Turin, Italy, <strong>St. John Bosco</strong> (affectionately known as Don Bosco) faced early hardships after losing his father at the age of two, which instilled in him a lifelong compassion for youth. Ordained a Catholic priest in 1841, he founded the <strong>Salesians of Don Bosco</strong> and pioneered the <strong>Preventive System</strong> of education built on <em>Reason, Religion, and Loving-Kindness</em>.
           </p>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+            Canonized as a saint in 1934, Don Bosco's educational mission now spans more than 130 countries across the worldinspiring Don Bosco English Medium School, Kuarmunda to form upright, compassionate, and responsible citizens.
+          </p>
+          <div id="founderMoreText" class="hidden text-sm sm:text-base text-slate-700 leading-relaxed pt-2 border-t border-gold-400/40">
+            Through his Preventive System, Don Bosco emphasized guidance over punishment, encouraging educators to walk alongside students as friends, mentors, and fatherscreating a joyful family spirit where every child feels valued, respected, and inspired to reach their fullest potential.
+          </div>
+          <div class="pt-1 flex justify-end">
+            <button type="button" id="founderReadMoreBtn" class="inline-flex items-center gap-2 rounded-lg bg-gold-400 hover:bg-gold-500 px-5 py-2.5 text-sm font-bold text-navy-900 shadow-sm transition">
+              <span>Read More</span> <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </div>
         </div>
       </article>
 
@@ -914,8 +919,7 @@
             <div
               class="absolute -left-3 top-3 h-full w-full -rotate-3 rounded-[2rem] bg-gradient-to-br from-sky-300/70 to-sky-100">
             </div>
-            <img src="assets/img/principal/principal.jpg" alt="Sr. Maria D'Souza, FMA"
-              class="relative h-full w-full rounded-[2rem] border-4 border-white object-cover shadow-lg bg-slate-200" />
+            <img src="assets/img/principal/principal.jpg" alt="Sr. Maria D'Souza, FMA" class="relative h-full w-full rounded-[2rem] border-4 border-white object-cover object-center shadow-lg bg-slate-200" />
           </div>
 
           <!-- Text -->
@@ -941,6 +945,7 @@
               <p class="text-sm text-slate-600">Principal</p>
               <span class="mt-2 block h-0.5 w-8 bg-gold-500"></span>
             </div>
+            <div class="mt-3 flex justify-end"><button type="button" class="inline-flex items-center gap-2 rounded-lg bg-gold-400 hover:bg-gold-500 px-4 py-2 text-xs font-bold text-navy-900 shadow-sm transition">Read More <i class="fa-solid fa-arrow-right text-[10px]"></i></button></div>
           </div>
         </article>
       </div>
@@ -3136,6 +3141,14 @@
         chatInput.value = '';
         setTimeout(() => addChatMessage(getBotReply(q), false), 350);
       });
+      const founderBtn = document.getElementById('founderReadMoreBtn');
+      const founderMore = document.getElementById('founderMoreText');
+      if (founderBtn && founderMore) {
+        founderBtn.addEventListener('click', () => {
+          const isHidden = founderMore.classList.toggle('hidden');
+          founderBtn.querySelector('span').textContent = isHidden ? 'Read More' : 'Read Less';
+        });
+      }
     });
   </script>
 </body>
