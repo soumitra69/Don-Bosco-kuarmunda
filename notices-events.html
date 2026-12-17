@@ -1,0 +1,926 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notices & Events | Don Bosco English Medium School, Kuarmunda</title>
+  <meta name="description"
+    content="Don Bosco English Medium School, Kuarmunda — A CISCE (ICSE) affiliated Salesian institution committed to holistic education, character formation, and academic excellence." />
+
+  <!-- Google Fonts: Playfair Display (Academic Serif) + Plus Jakarta Sans (Clean UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#06182E',
+              900: '#0A2647',
+              800: '#103561',
+              700: '#18477D',
+            },
+            gold: {
+              400: '#F4C44E',
+              500: '#E5A922',
+              600: '#C88D12',
+              100: '#FDF6E3',
+              50: '#FEFBF2',
+            },
+            cream: '#FAF9F6',
+          },
+          fontFamily: {
+            serif: ['Poppins', 'sans-serif'],
+            sans: ['Poppins', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 4px 20px -2px rgba(10, 38, 71, 0.08)',
+            elevated: '0 10px 30px -5px rgba(10, 38, 71, 0.12)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #FAF9F6;
+      color: #0A2647;
+      overflow-x: hidden; max-width: 100vw;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-serif {
+      font-family: "Poppins", sans-serif;
+    }
+
+    .hero-gradient {
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.88) 30%, rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0) 62%);
+    }
+
+    @media (max-width: 768px) {
+      .hero-gradient {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.88) 65%, rgba(255, 255, 255, 0.7) 100%);
+      }
+    }
+
+    .angled-photo {
+      clip-path: polygon(0 0, 88% 0, 100% 50%, 88% 100%, 0 100%);
+    }
+
+    .featured-event-panel {
+      clip-path: polygon(10% 0, 100% 0, 100% 100%, 0% 100%);
+    }
+
+    @media (max-width: 768px) {
+
+      .angled-photo,
+      .featured-event-panel {
+        clip-path: none;
+      }
+    }
+
+    .gold-corner-badge {
+      clip-path: polygon(0 0, 100% 0, 100% 100%);
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.85s ease-out, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    html {
+      scroll-padding-top: 56px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* Smooth card hover lift */
+    .hover-lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .hover-lift:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Glassmorphism effect across all sections & cards */
+    section article,
+    section aside>div,
+    section .shadow-card,
+    section .shadow-elevated {
+      background-color: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+    }
+
+    /* ===== Unified background for ALL sections ===== */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(229, 169, 34, 0.14), transparent 40%),
+        radial-gradient(circle at 88% 32%, rgba(24, 71, 125, 0.10), transparent 42%),
+        radial-gradient(circle at 30% 85%, rgba(244, 196, 78, 0.12), transparent 40%),
+        radial-gradient(rgba(10, 38, 71, 0.07) 1px, transparent 1px) 0 0 / 22px 22px,
+        linear-gradient(180deg, #FFFFFF 0%, #FAF9F6 50%, #FBF8F2 100%);
+    }
+
+    section:not(#home) {
+      background: transparent !important;
+      background-image: none !important;
+      border-top: 1px solid rgba(10, 38, 71, 0.06);
+    }
+
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows .3s ease;
+    }
+
+    .faq-item.open .faq-body {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-body>div {
+      overflow: hidden;
+    }
+
+    .faq-item.open {
+      background: linear-gradient(135deg, #fff3cf, #fde7a6);
+      border-color: #f9b81f;
+    }
+
+    .faq-item.open .chev {
+      transform: rotate(90deg);
+    }
+
+    .chev {
+      transition: transform .3s;
+    }
+  </style>
+  <noscript>
+    <style>
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important
+      }
+
+      /* Glassmorphism effect across all sections & cards */
+      section article,
+      section aside>div,
+      section .shadow-card,
+      section .shadow-elevated {
+        background-color: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+      }
+
+      .faq-body {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows .3s ease;
+      }
+
+      .faq-item.open .faq-body {
+        grid-template-rows: 1fr;
+      }
+
+      .faq-body>div {
+        overflow: hidden;
+      }
+
+      .faq-item.open {
+        background: linear-gradient(135deg, #fff3cf, #fde7a6);
+        border-color: #f9b81f;
+      }
+
+      .faq-item.open .chev {
+        transform: rotate(90deg);
+      }
+
+      .chev {
+        transition: transform .3s;
+      }
+    </style>
+  </noscript>
+</head>
+<body class="antialiased">
+  <!-- 1. TOP UTILITY BAR -->
+  <div class="border-b border-navy-800 bg-navy-900 font-serif text-[10px] text-white sm:text-sm">
+    <div
+      class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 flex flex-nowrap items-center justify-between gap-2 py-2">
+      <div class="flex flex-nowrap items-center min-w-0">
+        <span class="hidden items-center gap-2.5 pr-6 lg:inline-flex lg:border-r lg:border-white/30">
+          <i class="fa-solid fa-location-dot text-lg"></i>
+          P.O. Kuarmunda, P.S. Birmitrapur, Sundargarh, Odisha – 770039
+        </span>
+        <a href="mailto:dbemkuarmunda@gmail.com"
+          class="inline-flex items-center gap-1 sm:gap-2.5 border-r border-white/30 pr-2 sm:pr-4 transition hover:text-gold-400 lg:px-6 truncate">
+          <i class="fa-solid fa-envelope text-xs sm:text-lg shrink-0"></i> <span class="truncate">dbemkuarmunda@gmail.com</span>
+        </a>
+        <a href="tel:+917061437802"
+          class="inline-flex items-center gap-1 sm:gap-2.5 pl-2 sm:pl-4 transition hover:text-gold-400 lg:pl-6 whitespace-nowrap shrink-0">
+          <i class="fa-solid fa-phone text-xs sm:text-lg shrink-0"></i> +91-7061437802
+        </a>
+      </div>
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <a href="index.html#" aria-label="Facebook"
+          class="flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-navy-900 text-white text-[10px] sm:text-sm transition hover:bg-gold-400"><i
+            class="fa-brands fa-facebook-f"></i></a>
+        <a href="https://www.youtube.com/results?search_query=Don+Bosco+English+Medium+School+Kuarmunda" target="_blank"
+          rel="noopener noreferrer" aria-label="YouTube"
+          class="flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-navy-900 text-white text-[10px] sm:text-sm transition hover:bg-gold-400"><i
+            class="fa-brands fa-youtube"></i></a>
+        <a href="index.html#" aria-label="Instagram"
+          class="flex h-6 w-6 sm:h-8 sm:w-8 items-center justify-center rounded-full bg-navy-900 text-white text-[10px] sm:text-sm transition hover:bg-gold-400"><i
+            class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+<!-- 2. SCHOOL HEADER / BRANDING BAR -->
+  <header class="border-b border-slate-200 bg-white">
+        <div
+      class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 flex flex-row items-center gap-3 py-2 md:gap-4">
+      <div class="shrink-0">
+        <a href="index.html" aria-label="Go to Home" class="block hover:opacity-90 transition"><img src="assets/img/brand/logo.jpg" alt="Don Bosco English Medium School Crest"
+          class="h-14 w-14 sm:h-16 sm:w-16 object-contain" /></a>
+      </div>
+      <span class="h-14 md:h-20 w-0.5 shrink-0 bg-navy-900"></span>
+
+      <div class="min-w-0 flex-1 text-left md:text-center">
+        <h1
+          class="font-serif text-[clamp(11px,3vw,36px)] font-extrabold leading-tight tracking-tight text-navy-900 whitespace-nowrap">
+          DON BOSCO ENGLISH MEDIUM SCHOOL
+        </h1>
+        <div class="my-1 flex items-center justify-start md:justify-center gap-2 sm:gap-4">
+          <span class="h-px w-6 bg-navy-900 sm:w-28"></span>
+          <span class="text-xs font-bold tracking-[0.3em] sm:tracking-[0.45em] text-navy-900 sm:text-xl">KUARMUNDA</span>
+          <span class="h-px w-6 bg-navy-900 sm:w-28"></span>
+        </div>
+        <p class="font-serif text-xs italic text-navy-900 sm:text-xl">A Salesian Institution of Don Bosco</p>
+      </div>
+
+      <span class="hidden h-20 w-0.5 shrink-0 bg-navy-900 lg:block"></span>
+      <div
+        class="hidden shrink-0 items-center divide-x-2 divide-slate-200 text-center font-serif text-sm text-navy-900 lg:flex">
+        <div class="flex flex-col items-center gap-1.5 px-5"><i
+            class="fa-solid fa-calendar-days text-3xl"></i><span>Est. 2012</span></div>
+        <div class="flex flex-col items-center gap-1.5 px-5">
+          <i class="fa-solid fa-school text-2xl"></i>
+          <span>CISCE (ICSE)</span>
+        </div>
+        <div class="flex flex-col items-center gap-1.5 px-5"><i class="fa-solid fa-users text-3xl"></i><span
+            class="leading-tight">Nursery to<br />Class 10</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. MAIN NAVIGATION BAR -->
+  <nav class="top-0 z-50 bg-navy-900 font-serif text-white shadow-md">
+    <div
+      class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 flex flex-wrap items-center justify-between gap-2">
+
+      <button id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks"
+        class="inline-flex items-center gap-2 py-3 text-base font-medium lg:hidden">
+        <i class="fa-solid fa-bars"></i> Menu
+      </button>
+
+      <div id="navLinks"
+        class="order-last hidden w-full flex-col pb-2 lg:order-none lg:flex lg:w-auto lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:pb-0">
+        <a href="index.html"
+          class="flex shrink-0 items-center gap-2 px-4 py-3 text-base transition hover:bg-navy-800 text-white"><i
+            class="fa-solid fa-house"></i> Home</a>
+        <!-- About Us -->
+        <div class="relative group">
+          <a href="index.html#about"
+            class="flex w-full shrink-0 items-center justify-between gap-2 border-t border-white/10 px-4 py-3 text-base transition hover:bg-navy-800 lg:inline-flex lg:w-auto lg:justify-start lg:border-t-0 lg:px-2.5 xl:px-4 lg:whitespace-nowrap">
+            About Us <i
+              class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
+          </a>
+          <div
+            class="invisible absolute left-0 top-full z-50 hidden w-56 translate-y-2 rounded-b-lg border-t-2 border-gold-400 bg-navy-900 text-white opacity-0 shadow-elevated transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 lg:block">
+            <a href="about-school.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">About
+              The School</a>
+            <a href="brief-history.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">Our
+              Brief History</a>
+            <a href="principals-message.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">Principal's
+              Message</a>
+            <a href="founder-message.html" class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">Founder's Message</a>
+            <a href="vision-mission.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">Vision &
+              Mission</a>
+            <a href="salesian-heritage.html" class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 transition">Salesian Heritage</a>
+          </div>
+        </div>
+        <!-- Academics -->
+        <div class="relative group">
+          <a href="index.html#academics"
+            class="flex w-full shrink-0 items-center justify-between gap-2 border-t border-white/10 px-4 py-3 text-base transition hover:bg-navy-800 lg:inline-flex lg:w-auto lg:justify-start lg:border-t-0 lg:px-2.5 xl:px-4 lg:whitespace-nowrap">
+            Academics <i
+              class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
+          </a>
+          <div
+            class="invisible absolute left-0 top-full z-50 hidden w-56 translate-y-2 rounded-b-lg border-t-2 border-gold-400 bg-navy-900 text-white opacity-0 shadow-elevated transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 lg:block">
+            <a href="icse-curriculum.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">ICSE Curriculum</a>
+            <a href="academic-calendar.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">Academic Calendar</a>
+            <a href="syllabus-booklist.html" class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 transition">Syllabus & Book List</a>
+          </div>
+        </div>
+        <!-- Admissions -->
+        <div class="relative group">
+          <a href="index.html#admissions"
+            class="flex w-full shrink-0 items-center justify-between gap-2 border-t border-white/10 px-4 py-3 text-base transition hover:bg-navy-800 lg:inline-flex lg:w-auto lg:justify-start lg:border-t-0 lg:px-2.5 xl:px-4 lg:whitespace-nowrap">
+            Admissions <i
+              class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
+          </a>
+          <div
+            class="invisible absolute left-0 top-full z-50 hidden w-56 translate-y-2 rounded-b-lg border-t-2 border-gold-400 bg-navy-900 text-white opacity-0 shadow-elevated transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 lg:block">
+            <a href="admission-process.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">Admission Process</a>
+            <a href="fee-structure.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">Fee Structure</a>
+            <a href="apply-online.html" class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 transition">Apply Online</a>
+          </div>
+        </div>
+        <!-- Student Life -->
+        <div class="relative group">
+          <a href="index.html#events"
+            class="flex w-full shrink-0 items-center justify-between gap-2 border-t border-white/10 px-4 py-3 text-base transition hover:bg-navy-800 lg:inline-flex lg:w-auto lg:justify-start lg:border-t-0 lg:px-2.5 xl:px-4 lg:whitespace-nowrap">
+            Student Life <i
+              class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
+          </a>
+          <div
+            class="invisible absolute left-0 top-full z-50 hidden w-56 translate-y-2 rounded-b-lg border-t-2 border-gold-400 bg-navy-900 text-white opacity-0 shadow-elevated transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 lg:block">
+            <a href="co-curricular.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">Co-Curricular Activities</a>
+            <a href="sports-houses.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">Sports & Houses</a>
+            <a href="clubs-societies.html" class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 transition">Clubs & Societies</a>
+          </div>
+        </div>
+        <!-- Facilities -->
+        <div class="relative group">
+          <a href="index.html#gallery"
+            class="flex w-full shrink-0 items-center justify-between gap-2 border-t border-white/10 px-4 py-3 text-base transition hover:bg-navy-800 lg:inline-flex lg:w-auto lg:justify-start lg:border-t-0 lg:px-2.5 xl:px-4 lg:whitespace-nowrap">
+            Facilities <i
+              class="fa-solid fa-chevron-down text-[10px] transition-transform duration-200 group-hover:rotate-180"></i>
+          </a>
+          <div
+            class="invisible absolute left-0 top-full z-50 hidden w-56 translate-y-2 rounded-b-lg border-t-2 border-gold-400 bg-navy-900 text-white opacity-0 shadow-elevated transition-all duration-200 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 lg:block">
+            <a href="labs.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">Science & Computer Labs</a>
+            <a href="library-smart-classes.html"
+              class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 border-b border-navy-800 transition">Library & Smart Classes</a>
+            <a href="playground-transport.html" class="block px-4 py-2.5 text-sm text-white hover:bg-navy-800 hover:text-gold-400 transition">Playground & Transport</a>
+          </div>
+        </div>
+        <a href="notices-events.html"
+          class="block shrink-0 rounded-md bg-[#1f6feb] border-t border-white/10 px-4 py-3 text-base font-medium text-white lg:border-t-0 lg:px-3 xl:px-4 lg:whitespace-nowrap">Notices & Events</a>
+        <a href="gallery.html"
+          class="block shrink-0 border-t border-white/10 px-4 py-3 text-base transition hover:bg-navy-800 lg:border-t-0 lg:px-3 xl:px-4">Gallery</a>
+        <a href="contact.html"
+          class="block shrink-0 border-t border-white/10 px-4 py-3 text-base transition hover:bg-navy-800 lg:border-t-0 lg:px-3 xl:px-4">Contact</a>
+      </div>
+
+      <button id="searchToggle" aria-label="Search" class="shrink-0 p-2.5 text-white transition hover:text-gold-400">
+        <i class="fa-solid fa-magnifying-glass text-lg"></i>
+      </button>
+    </div>
+
+    <div id="searchBar" class="hidden border-t border-navy-800 bg-navy-950 px-4 py-3">
+      <div class="mx-auto flex max-w-3xl items-center gap-2">
+        <input type="text" placeholder="Search notices, events, academics, or facilities..."
+          class="w-full rounded-lg bg-white px-4 py-2 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-400" />
+        <button id="searchClose" class="px-3 py-2 text-xs font-semibold text-gold-400 hover:text-white">Close</button>
+      </div>
+    </div>
+  </nav>
+  <!-- PAGE HERO BANNER -->
+  <section id="home" class="relative overflow-hidden bg-navy-900 text-white py-12 lg:py-16 border-b-4 border-gold-400" style="background: linear-gradient(135deg, #06182E 0%, #0A2647 60%, #103561 100%) !important;">
+    <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-gold-400/10"></div>
+    <div class="pointer-events-none absolute -left-16 -bottom-24 h-64 w-64 rounded-full border-[20px] border-gold-400/10"></div>
+    <div class="relative w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-gold-400 mb-3">
+        <a href="index.html" class="hover:underline"><i class="fa-solid fa-house mr-1"></i>Home</a>
+        <span>/</span>
+        <span>Notices & Events</span>
+        <span>/</span>
+        <span class="text-white font-semibold">Notices & Events</span>
+      </div>
+      <div class="flex items-center gap-3 mb-2">
+        <span class="h-[2px] w-10 bg-gold-400"></span>
+        <span class="text-xs font-bold tracking-[0.25em] uppercase text-gold-400">CAMPUS HAPPENINGS</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight flex items-center gap-3">
+        <i class="fa-solid fa-bullhorn text-gold-400"></i>
+        <span>Notices & Events</span>
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm sm:text-base text-slate-200 italic">Latest official circulars, admission notices, and school event highlights.</p>
+    </div>
+  </section>
+  <main class="py-12 lg:py-16">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="bg-white rounded-3xl overflow-hidden shadow-xl border border-slate-200 grid grid-cols-1 sm:grid-cols-12">
+          <img src="assets/img/sports/sports-1.png" alt="Annual Sports Day" class="sm:col-span-5 w-full h-56 sm:h-full object-cover" />
+          <div class="sm:col-span-7 p-6 space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full bg-gold-400 text-navy-900 text-xs font-bold">Featured Event - 28 Nov 2026</span>
+            <h2 class="text-2xl font-extrabold text-navy-900">Annual Sports Day 2026</h2>
+            <p class="text-sm text-slate-600">A vibrant day of track &amp; field events, march-past, and house spirit on our Kuarmunda campus.</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl overflow-hidden shadow-card border border-slate-200"><img src="assets/img/annual-day-2024/img-1057.jpg" class="w-full h-44 object-cover" /><div class="p-5"><p class="text-xs text-slate-500">14 Nov 2026</p><h3 class="font-bold text-navy-900 mt-1">Cultural Celebration</h3></div></div>
+          <div class="bg-white rounded-2xl overflow-hidden shadow-card border border-slate-200"><img src="assets/img/stories/science.png" class="w-full h-44 object-cover" /><div class="p-5"><p class="text-xs text-slate-500">22 Oct 2026</p><h3 class="font-bold text-navy-900 mt-1">Science Exhibition</h3></div></div>
+        </div>
+      </div>
+      <div class="lg:col-span-5 bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-navy-900 text-white px-6 py-4 font-bold text-xl flex items-center gap-2"><i class="fa-solid fa-bullhorn text-gold-400"></i> Latest Notice Board</div>
+        <ul class="divide-y divide-slate-200 px-6 py-2 text-sm">
+          <li class="py-4 flex items-center justify-between gap-3"><div><span class="font-bold text-navy-900">Admission Open for Session 2026 - 27</span> <span class="ml-1 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white animate-pulse">New</span><p class="text-xs text-slate-500 mt-0.5">05 Dec 2026</p></div><a href="apply-online.html" class="text-navy-900 font-bold"><i class="fa-solid fa-arrow-right"></i></a></li>
+          <li class="py-4 flex items-center justify-between gap-3"><div><span class="font-bold text-navy-900">Academic Calendar 2026 - 27</span> <span class="ml-1 rounded-full bg-red-600 px-2 py-0.5 text-[10px] font-bold text-white animate-pulse">New</span><p class="text-xs text-slate-500 mt-0.5">01 Dec 2026</p></div><a href="academic-calendar.html" class="text-navy-900 font-bold"><i class="fa-solid fa-arrow-right"></i></a></li>
+          <li class="py-4"><div><span class="font-bold text-navy-900">Examination Notice (Classes VI - X)</span><p class="text-xs text-slate-500 mt-0.5">28 Nov 2026</p></div></li>
+          <li class="py-4"><div><span class="font-bold text-navy-900">Inter-House Sports Meet - Schedule</span><p class="text-xs text-slate-500 mt-0.5">20 Nov 2026</p></div></li>
+          <li class="py-4"><div><span class="font-bold text-navy-900">Parents' Meeting - Class X</span><p class="text-xs text-slate-500 mt-0.5">15 Nov 2026</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <!-- CALL TO ACTION BANNER -->
+  <section class="py-10 bg-cream border-t border-slate-200">
+    <div class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12">
+      <div class="rounded-3xl bg-navy-900 text-white p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Admissions 2026 - 27 Open</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold mt-1">Begin Your Child's Salesian Journey</h2>
+          <p class="text-sm text-slate-300 mt-1">Nursery to Class X - CISCE (ICSE) Affiliated - P.O. Kuarmunda, Sundargarh, Odisha</p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="apply-online.html" class="inline-flex items-center gap-2 rounded-full bg-gold-400 hover:bg-gold-500 text-navy-900 font-bold px-6 py-3 text-sm shadow-md transition">
+            Apply Online <i class="fa-solid fa-arrow-right"></i>
+          </a>
+          <a href="contact.html" class="inline-flex items-center gap-2 rounded-full border-2 border-white/40 hover:border-gold-400 text-white font-semibold px-6 py-3 text-sm transition">
+            <i class="fa-solid fa-phone"></i> Contact Office
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- 8. FOOTER -->
+  <!-- ============ FOOTER (drop-in) ============ -->
+  <style>
+    @keyframes f-shimmer {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      100% {
+        background-position: 200% 50%;
+      }
+    }
+
+    @keyframes f-float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    @keyframes f-spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes f-ring {
+      0% {
+        box-shadow: 0 0 0 0 rgba(251, 191, 36, .5);
+      }
+
+      100% {
+        box-shadow: 0 0 0 16px rgba(251, 191, 36, 0);
+      }
+    }
+
+    .f-topline {
+      height: 3px;
+      background: linear-gradient(90deg, #f59e0b, #fde68a, #f59e0b, #fde68a);
+      background-size: 200% 100%;
+      animation: f-shimmer 5s linear infinite;
+    }
+
+    .f-reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1);
+      transition-delay: var(--d, 0ms);
+    }
+
+    .f-reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .f-title {
+      position: relative;
+      padding-bottom: .75rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, .12);
+    }
+
+    .f-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      height: 2px;
+      width: 0;
+      background: #fbbf24;
+      transition: width 1s .3s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .is-in .f-title::after,
+    .f-title.is-in::after {
+      width: 3.5rem;
+    }
+
+    .f-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      color: #cbd5e1;
+      font-size: .95rem;
+      padding: .22rem 0;
+      transition: color .3s, transform .3s;
+    }
+
+    .f-link::before {
+      content: "\203A";
+      color: #fbbf24;
+      font-weight: 700;
+      transition: transform .3s;
+    }
+
+    .f-link::after {
+      content: "";
+      position: absolute;
+      left: 1rem;
+      bottom: 0;
+      height: 1px;
+      width: 0;
+      background: #fbbf24;
+      transition: width .35s;
+    }
+
+    .f-link:hover {
+      color: #fff;
+      transform: translateX(6px);
+    }
+
+    .f-link:hover::before {
+      transform: translateX(3px);
+    }
+
+    .f-link:hover::after {
+      width: calc(100% - 1rem);
+    }
+
+    .f-social {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, .35);
+      font-size: .9rem;
+      transition: all .4s cubic-bezier(.2, .9, .3, 1.4);
+    }
+
+    .f-social:hover {
+      background: #fbbf24;
+      color: #0b1a3a;
+      border-color: #fbbf24;
+      transform: translateY(-5px) rotate(360deg);
+    }
+
+    .f-contact {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      color: #e2e8f0;
+      font-size: .95rem;
+      transition: color .3s, transform .3s;
+    }
+
+    .f-contact .f-ci {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: .6rem;
+      display: grid;
+      place-items: center;
+      background: rgba(251, 191, 36, .12);
+      color: #fbbf24;
+      flex-shrink: 0;
+      transition: all .35s;
+    }
+
+    .f-contact:hover {
+      color: #fff;
+      transform: translateX(4px);
+    }
+
+    .f-contact:hover .f-ci {
+      background: #fbbf24;
+      color: #0b1a3a;
+      transform: rotate(-8deg) scale(1.08);
+    }
+
+    .f-logo {
+      animation: f-ring 2.4s ease-out infinite;
+    }
+
+    .f-card {
+      background: rgba(255, 255, 255, .04);
+      border: 1px solid rgba(255, 255, 255, .08);
+      border-radius: 1rem;
+      backdrop-filter: blur(4px);
+    }
+
+    #f-top {
+      position: absolute;
+      right: 1.5rem;
+      top: -1.4rem;
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      background: #fbbf24;
+      color: #0b1a3a;
+      box-shadow: 0 10px 25px -8px rgba(0, 0, 0, .5);
+      transition: transform .35s;
+      z-index: 5;
+    }
+
+    #f-top:hover {
+      transform: translateY(-6px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .f-topline,
+      .f-logo,
+      .f-float,
+      .f-spin,
+      .f-reveal {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+
+  <footer id="footer" class="relative bg-navy-950 text-white overflow-hidden">
+
+    <!-- Decor -->
+    <div class="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full border-[26px] border-gold-400/5"
+      style="animation: f-float 9s ease-in-out infinite"></div>
+    <div class="pointer-events-none absolute -bottom-28 right-0 h-80 w-80 rounded-full bg-gold-400/5"
+      style="animation: f-float 11s ease-in-out infinite reverse"></div>
+    <div class="pointer-events-none absolute top-16 right-1/3 hidden lg:block text-gold-400/10 text-6xl"
+      style="animation: f-spin 40s linear infinite"><i class="fa-solid fa-sun"></i></div>
+
+    <div class="relative w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 xl:px-12 pt-14 pb-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+
+        <!-- Brand -->
+        <div class="lg:col-span-4 f-reveal">
+          <div class="flex items-center gap-4 mb-5">
+            <a href="index.html" aria-label="Go to Home" class="shrink-0 hover:opacity-90 transition"><img src="assets/img/brand/logo.png" alt="Don Bosco School Logo" class="h-16 w-16 rounded-lg object-contain shrink-0" /></a>
+            <div class="leading-tight">
+              <h3 class="font-extrabold text-xl uppercase">Don Bosco</h3>
+              <h3 class="font-extrabold text-lg uppercase">English Medium School</h3>
+              <p class="text-gold-400 text-[11px] font-semibold tracking-[0.35em] mt-1">KUARMUNDA</p>
+            </div>
+          </div>
+          <p class="font-serif italic text-gold-400 text-lg mb-4">Reason <span class="mx-1.5">•</span> Religion <span
+              class="mx-1.5">•</span> Kindness</p>
+          <p class="text-slate-300 text-[15px] leading-relaxed max-w-sm mb-6">
+            A CISCE (ICSE) affiliated school committed to holistic education, character formation and the integral
+            development of young minds.
+          </p>
+          <div class="flex gap-3">
+            <a href="index.html#" class="f-social" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="index.html#" class="f-social" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="index.html#" class="f-social" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="index.html#" class="f-social" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="lg:col-span-2 f-reveal" style="--d:120ms">
+          <h4 class="f-title font-bold text-lg flex items-center gap-2"><i class="fa-solid fa-link text-gold-400"></i>
+            Quick Links</h4>
+          <ul class="space-y-1">
+            <li><a href="index.html#" class="f-link">Home</a></li>
+            <li><a href="index.html#" class="f-link">About Us</a></li>
+            <li><a href="index.html#" class="f-link">Academics</a></li>
+            <li><a href="index.html#" class="f-link">Admissions</a></li>
+            <li><a href="index.html#" class="f-link">Student Life</a></li>
+            <li><a href="index.html#" class="f-link">Facilities</a></li>
+            <li><a href="index.html#" class="f-link">Notices &amp; Events</a></li>
+            <li><a href="gallery.html" class="f-link">Gallery</a></li>
+            <li><a href="index.html#" class="f-link">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Important Links -->
+        <div class="lg:col-span-3 f-reveal" style="--d:240ms">
+          <h4 class="f-title font-bold text-lg flex items-center gap-2"><i
+              class="fa-regular fa-file-lines text-gold-400"></i> Important Links</h4>
+          <ul class="space-y-1">
+            <li><a href="index.html#" class="f-link">ICSE Curriculum</a></li>
+            <li><a href="index.html#" class="f-link">Academic Calendar</a></li>
+            <li><a href="index.html#" class="f-link">Syllabus</a></li>
+            <li><a href="index.html#" class="f-link">School Handbook</a></li>
+            <li><a href="index.html#" class="f-link">Downloads</a></li>
+            <li><a href="index.html#" class="f-link">Circulars &amp; Notices</a></li>
+            <li><a href="index.html#" class="f-link">Careers</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="lg:col-span-3 f-reveal" style="--d:360ms">
+          <h4 class="f-title font-bold text-lg flex items-center gap-2"><i
+              class="fa-solid fa-location-dot text-gold-400"></i> Contact Us</h4>
+          <div class="space-y-3.5">
+            <div class="f-contact items-start">
+              <span class="f-ci"><i class="fa-solid fa-school"></i></span>
+              <address class="not-italic leading-snug">Don Bosco English Medium School<br>Kuarmunda,
+                Sundargarh,<br>Odisha – 770039</address>
+            </div>
+            <a href="tel:+917061437802" class="f-contact"><span class="f-ci"><i class="fa-solid fa-phone"></i></span>
+              +91-7061437802</a>
+            <a href="tel:+917848048352" class="f-contact"><span class="f-ci"><i class="fa-solid fa-phone"></i></span>
+              +91-7848048352</a>
+            <a href="mailto:dbemkuarmunda@gmail.com" class="f-contact"><span class="f-ci"><i
+                  class="fa-solid fa-envelope"></i></span> <span class="whitespace-nowrap text-[13px] xl:text-sm">dbemkuarmunda@gmail.com</span></a>
+          </div>
+
+          <div class="f-card p-4 mt-6">
+            <h4 class="font-bold text-base flex items-center gap-2 mb-2"><i
+                class="fa-regular fa-clock text-gold-400"></i> School Hours</h4>
+            <div class="text-sm text-slate-300 space-y-1">
+              <div class="flex justify-between gap-3"><span>Monday – Friday</span><span
+                  class="text-white font-medium"><span class="whitespace-nowrap">8:00 AM – 2:30 PM</span></span></div>
+              <div class="flex justify-between gap-3"><span>Saturday</span><span class="text-white font-medium">8:00 AM
+                  – 12:00 PM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div
+        class="mt-12 pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[13px] text-slate-400 f-reveal">
+        <p>© <span id="f-year">2026</span> Don Bosco English Medium School, Kuarmunda. All Rights Reserved.</p>
+        <div class="flex items-center gap-3">
+          <a href="index.html#" class="hover:text-gold-400 transition">Privacy Policy</a><span class="text-white/20">|</span>
+          <a href="index.html#" class="hover:text-gold-400 transition">Terms of Use</a><span class="text-white/20">|</span>
+          <a href="index.html#" class="hover:text-gold-400 transition">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var f = document.getElementById('footer');
+      document.getElementById('f-year').textContent = new Date().getFullYear();
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      }, { threshold: .12 });
+      f.querySelectorAll('.f-reveal').forEach(function (el) { io.observe(el); });
+      document.getElementById('f-top')?.addEventListener('click', function (e) {
+        e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    })();
+  </script>
+  <!-- ============ END FOOTER ============ -->
+  <!-- FLOATING BOTTOM-RIGHT CONTROLS: TAP TO TOP & CHATBOT -->
+  <div class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <!-- Chatbot Popup -->
+    <div id="chatbotBox" class="hidden w-80 sm:w-96 rounded-2xl bg-white shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-navy-900 text-white px-4 py-3 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-full bg-gold-400 text-navy-900 flex items-center justify-center font-bold text-sm">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-sm leading-tight">Don Bosco Assistant</h4>
+            <p class="text-[11px] text-gold-400">Online • Ask about admissions &amp; school</p>
+          </div>
+        </div>
+        <button id="chatbotClose" aria-label="Close chat" class="text-slate-300 hover:text-white text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('hidden'));
+      }
+      const searchToggle = document.getElementById('searchToggle');
+      const searchBar = document.getElementById('searchBar');
+      const searchClose = document.getElementById('searchClose');
+      if (searchToggle && searchBar && searchClose) {
+        searchToggle.addEventListener('click', () => searchBar.classList.toggle('hidden'));
+        searchClose.addEventListener('click', () => searchBar.classList.add('hidden'));
+      }
+      const backToTop = document.getElementById('backToTop');
+      if (backToTop) {
+        window.addEventListener('scroll', () => backToTop.classList.toggle('hidden', window.scrollY < 300));
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      }
+      const chatbotToggle = document.getElementById('chatbotToggle');
+      const chatbotBox = document.getElementById('chatbotBox');
+      const chatbotClose = document.getElementById('chatbotClose');
+      const chatForm = document.getElementById('chatForm');
+      const chatInput = document.getElementById('chatInput');
+      const chatMessages = document.getElementById('chatMessages');
+      function addChatMessage(text, isUser) {
+        if (!chatMessages) return;
+        const div = document.createElement('div');
+        div.className = isUser ? 'ml-auto max-w-[85%] bg-navy-900 text-white rounded-xl rounded-tr-none p-2.5 shadow-sm' : 'max-w-[85%] bg-white border border-slate-200 rounded-xl rounded-tl-none p-2.5 text-navy-900 shadow-sm';
+        div.textContent = text;
+        chatMessages.appendChild(div);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+      function getBotReply(q) {
+        const t = q.toLowerCase();
+        if (t.includes('admission')) return 'Admissions for Session 2026-27 are open for Nursery to Class IX. Visit Apply Online or the school office.';
+        if (t.includes('timing') || t.includes('hour')) return 'School Hours: Monday-Friday 8:00 AM - 2:30 PM, Saturday 8:00 AM - 12:00 PM.';
+        if (t.includes('contact') || t.includes('location') || t.includes('address')) return 'P.O. Kuarmunda, P.S. Birmitrapur, Sundargarh, Odisha - 770039. Phone: +91-7061437802 | Email: dbemkuarmunda@gmail.com';
+        return 'Thank you for your message! Please call +91-7061437802 or email dbemkuarmunda@gmail.com for assistance.';
+      }
+      chatbotToggle?.addEventListener('click', () => chatbotBox?.classList.toggle('hidden'));
+      chatbotClose?.addEventListener('click', () => chatbotBox?.classList.add('hidden'));
+      document.querySelectorAll('.chat-quick').forEach(btn => btn.addEventListener('click', () => {
+        const q = btn.textContent.trim(); addChatMessage(q, true); setTimeout(() => addChatMessage(getBotReply(q), false), 300);
+      }));
+      chatForm?.addEventListener('submit', e => {
+        e.preventDefault(); const q = chatInput.value.trim(); if (!q) return;
+        addChatMessage(q, true); chatInput.value = ''; setTimeout(() => addChatMessage(getBotReply(q), false), 350);
+      });
+    });
+  </script>
+</body>
+</html>
